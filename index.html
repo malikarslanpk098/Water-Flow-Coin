@@ -187,7 +187,7 @@
     /* Overlay / Popup */
     .page-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
       display: flex; align-items: center; justify-content: center;
       z-index: 1000; padding: 20px;
     }
@@ -339,6 +339,101 @@
       cursor: pointer;
     }
     .referral-link-box button:active { transform: scale(0.95); }
+
+    /* Admin Panel inside popup */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .admin-stat-card {
+      background: rgba(0,40,70,0.3);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid rgba(0,198,255,0.05);
+    }
+    .admin-stat-card .num { font-size: 22px; font-weight: 700; color: #b3e4ff; }
+    .admin-stat-card .lbl { font-size: 11px; opacity: 0.6; margin-top: 2px; }
+    .admin-user-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+    }
+    .admin-user-item .info { flex: 1; min-width: 0; }
+    .admin-user-item .info .email { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-user-item .info .detail { font-size: 11px; opacity: 0.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ban-btn-sm {
+      background: rgba(255,70,70,0.2);
+      border: 1px solid rgba(255,70,70,0.3);
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ff6b6b;
+      cursor: pointer;
+      transition: 0.15s;
+      flex-shrink: 0;
+      margin-left: 6px;
+    }
+    .ban-btn-sm:active { transform: scale(0.95); }
+    .ban-btn-sm.banned { background: rgba(70,255,70,0.2); border-color: rgba(70,255,70,0.3); color: #6bff6b; }
+    .admin-notif-input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 30px;
+      border: 1px solid rgba(0,198,255,0.2);
+      background: rgba(0,20,40,0.5);
+      color: white;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+    .admin-notif-input:focus { border-color: #0099ff; }
+    .admin-send-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #0099ff, #00c6ff);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 20px #0099ff55;
+    }
+    .admin-send-btn:active { transform: scale(0.96); }
+    .admin-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .admin-user-scroll {
+      max-height: 160px;
+      overflow-y: auto;
+      margin: 8px 0;
+      padding-right: 4px;
+    }
+    .admin-user-scroll::-webkit-scrollbar { width: 3px; }
+    .admin-user-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+    .admin-user-scroll::-webkit-scrollbar-thumb { background: #0099ff; border-radius: 10px; }
+    .admin-badge {
+      display: inline-block;
+      background: #0099ff33;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      color: #00c6ff;
+      margin-left: 6px;
+    }
+    .admin-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .admin-header-row h3 { font-size: 18px; font-weight: 700; }
+    .admin-header-row h3 i { color: #00c6ff; margin-right: 8px; }
   </style>
 </head>
 <body>
@@ -480,6 +575,38 @@
   </div>
 </div>
 
+<!-- ADMIN PANEL POPUP -->
+<div id="adminPopup" class="page-overlay hidden">
+  <div class="page-card">
+    <span class="close-btn" id="adminClose"><i class="fas fa-times"></i></span>
+    <h2><i class="fas fa-shield-alt"></i> Admin Panel</h2>
+    <div id="adminContent">
+      <!-- PIN Prompt -->
+      <div id="adminPinSection">
+        <p style="opacity:0.7; margin:12px 0;">Enter PIN to access admin panel</p>
+        <input class="auth-input" id="adminPinInput" type="password" placeholder="Enter PIN" maxlength="7" style="text-align:center;letter-spacing:6px;">
+        <button class="auth-btn" id="adminPinBtn">Unlock</button>
+        <div id="adminPinError" style="color:#ff6b6b;font-size:14px;margin-top:8px;text-align:center;min-height:20px;"></div>
+      </div>
+      <!-- Admin Dashboard (hidden until PIN correct) -->
+      <div id="adminDashboard" class="hidden">
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card"><div class="num" id="adminTotalUsers">0</div><div class="lbl">Total Users</div></div>
+          <div class="admin-stat-card"><div class="num" id="adminOnlineUsers">0</div><div class="lbl">Online Now</div></div>
+          <div class="admin-stat-card"><div class="num" id="adminTotalCoins">0.00</div><div class="lbl">Total Coins</div></div>
+          <div class="admin-stat-card"><div class="num" id="adminTotalPoints">0</div><div class="lbl">Total Points</div></div>
+        </div>
+        <div style="margin:12px 0 8px;font-size:14px;font-weight:600;"><i class="fas fa-users"></i> All Users <span class="admin-badge" id="adminUserCount">0</span></div>
+        <div class="admin-user-scroll" id="adminUserList"></div>
+        <div style="margin-top:14px;">
+          <input class="admin-notif-input" id="adminNotifInput" placeholder="Notification message..." maxlength="200">
+          <button class="admin-send-btn" id="adminSendNotifBtn"><i class="fas fa-paper-plane"></i> Send to All Users</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
 
@@ -504,6 +631,9 @@
     loggedIn: false,
     userData: null
   };
+  const ADMIN_PIN = "6262777";
+  let adminUnlocked = false;
+  let adminUsersRef = null;
 
   function loadUserData(uid) {
     try { const d = LS.getItem('wf_user_' + uid); if (d) return JSON.parse(d); } catch(e) {}
@@ -555,6 +685,23 @@
   const settingsBtn = document.getElementById('settingsBtn');
   const adminPanelTrigger = document.getElementById('adminPanelTrigger');
   const logoutBtn = document.getElementById('logoutBtn');
+
+  // Admin popup
+  const adminPopup = document.getElementById('adminPopup');
+  const adminClose = document.getElementById('adminClose');
+  const adminPinSection = document.getElementById('adminPinSection');
+  const adminDashboard = document.getElementById('adminDashboard');
+  const adminPinInput = document.getElementById('adminPinInput');
+  const adminPinBtn = document.getElementById('adminPinBtn');
+  const adminPinError = document.getElementById('adminPinError');
+  const adminTotalUsers = document.getElementById('adminTotalUsers');
+  const adminOnlineUsers = document.getElementById('adminOnlineUsers');
+  const adminTotalCoins = document.getElementById('adminTotalCoins');
+  const adminTotalPoints = document.getElementById('adminTotalPoints');
+  const adminUserList = document.getElementById('adminUserList');
+  const adminUserCount = document.getElementById('adminUserCount');
+  const adminNotifInput = document.getElementById('adminNotifInput');
+  const adminSendNotifBtn = document.getElementById('adminSendNotifBtn');
 
   // Popups
   const luckyPopup = document.getElementById('luckyPopup');
@@ -611,7 +758,9 @@
       points: data.points,
       coinBalance: data.coinBalance,
       lastLogin: data.lastLoginDate || '',
-      dailyStreak: data.dailyStreak || 0
+      dailyStreak: data.dailyStreak || 0,
+      whatsapp: data.whatsapp || '',
+      email: data.email || ''
     }).catch(err => console.warn('Firebase sync error:', err));
   }
 
@@ -629,7 +778,7 @@
         const user = cred.user;
         let data = loadUserData(user.uid);
         if (!data) {
-          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '' };
+          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, email: email, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '' };
           saveUserData(user.uid, data);
         }
         state.currentUser = user;
@@ -643,6 +792,7 @@
         const data = {
           username: email.split('@')[0] || 'User',
           whatsapp: whatsapp,
+          email: email,
           refCode: 'FLOW' + Math.floor(1000 + Math.random()*9000),
           walletCoins: 0, points: 0, coinBalance: 0,
           dailyStreak: 0, lastLoginDate: '',
@@ -779,6 +929,149 @@
       authContainer.classList.remove('hidden');
       showToast('Logged out');
     });
+  });
+
+  // ---- ADMIN PANEL ----
+  adminPanelTrigger.addEventListener('click', function() {
+    if (!state.currentUser) { showToast('Please login first'); return; }
+    adminPopup.classList.remove('hidden');
+    adminPinSection.classList.remove('hidden');
+    adminDashboard.classList.add('hidden');
+    adminPinInput.value = '';
+    adminPinError.textContent = '';
+    adminPinInput.focus();
+    adminUnlocked = false;
+    if (adminUsersRef) { adminUsersRef.off(); adminUsersRef = null; }
+  });
+
+  adminClose.addEventListener('click', function() {
+    adminPopup.classList.add('hidden');
+    if (adminUsersRef) { adminUsersRef.off(); adminUsersRef = null; }
+  });
+
+  adminPinBtn.addEventListener('click', function() {
+    const entered = adminPinInput.value.trim();
+    if (entered === ADMIN_PIN) {
+      adminUnlocked = true;
+      adminPinSection.classList.add('hidden');
+      adminDashboard.classList.remove('hidden');
+      showToast('🔓 Admin unlocked');
+      loadAdminData();
+    } else {
+      adminPinError.textContent = '❌ Invalid PIN. Try again.';
+      adminPinInput.value = '';
+      adminPinInput.focus();
+    }
+  });
+
+  adminPinInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') adminPinBtn.click();
+  });
+
+  function loadAdminData() {
+    if (adminUsersRef) { adminUsersRef.off(); }
+    adminUsersRef = db.ref('users');
+    adminUsersRef.on('value', snapshot => {
+      const data = snapshot.val();
+      if (!data) {
+        adminTotalUsers.textContent = '0';
+        adminOnlineUsers.textContent = '0';
+        adminTotalCoins.textContent = '0.00';
+        adminTotalPoints.textContent = '0';
+        adminUserCount.textContent = '0';
+        adminUserList.innerHTML = '<div style="text-align:center; opacity:0.5; padding:10px;">No users yet</div>';
+        return;
+      }
+      const users = [];
+      let totalCoins = 0;
+      let totalPoints = 0;
+      let onlineCount = 0;
+      const today = new Date().toDateString();
+
+      Object.keys(data).forEach(uid => {
+        const user = data[uid];
+        const total = (user.coinBalance || 0) + ((user.points || 0) / 100000);
+        users.push({
+          uid: uid,
+          username: user.username || 'User',
+          email: user.email || '',
+          whatsapp: user.whatsapp || '',
+          coins: total,
+          points: user.points || 0,
+          coinBalance: user.coinBalance || 0,
+          banned: user.banned || false,
+          lastLogin: user.lastLogin || '',
+          dailyStreak: user.dailyStreak || 0
+        });
+        totalCoins += total;
+        totalPoints += (user.points || 0);
+        if (user.lastLogin === today) onlineCount++;
+      });
+
+      users.sort((a, b) => b.coins - a.coins);
+
+      adminTotalUsers.textContent = users.length;
+      adminOnlineUsers.textContent = onlineCount;
+      adminTotalCoins.textContent = totalCoins.toFixed(2);
+      adminTotalPoints.textContent = totalPoints;
+      adminUserCount.textContent = users.length;
+
+      let html = '';
+      users.forEach(user => {
+        const total = user.coins;
+        const isBanned = user.banned || false;
+        html += `
+          <div class="admin-user-item">
+            <div class="info">
+              <div class="email">${user.username || 'User'} ${isBanned ? '🚫' : ''}</div>
+              <div class="detail">${user.email || 'No email'} • ${user.whatsapp || 'No WhatsApp'} • ${total.toFixed(2)} coins</div>
+            </div>
+            <button class="ban-btn-sm ${isBanned ? 'banned' : ''}" data-uid="${user.uid}" data-banned="${isBanned}">
+              ${isBanned ? 'Unban' : 'Ban'}
+            </button>
+          </div>
+        `;
+      });
+      adminUserList.innerHTML = html;
+
+      document.querySelectorAll('.ban-btn-sm').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const uid = this.dataset.uid;
+          const isBanned = this.dataset.banned === 'true';
+          toggleBan(uid, !isBanned);
+        });
+      });
+    });
+  }
+
+  function toggleBan(uid, banStatus) {
+    db.ref('users/' + uid + '/banned').set(banStatus).then(() => {
+      showToast(banStatus ? 'User banned' : 'User unbanned');
+    }).catch(err => {
+      showToast('Error: ' + err.message);
+    });
+  }
+
+  adminSendNotifBtn.addEventListener('click', function() {
+    const msg = adminNotifInput.value.trim();
+    if (!msg) { showToast('Please enter a message'); return; }
+    this.disabled = true;
+    this.textContent = 'Sending...';
+    const notifData = { message: msg, timestamp: Date.now(), sender: 'Admin' };
+    db.ref('notifications').push(notifData).then(() => {
+      showToast('✅ Notification sent to all users!');
+      adminNotifInput.value = '';
+      this.disabled = false;
+      this.innerHTML = '<i class="fas fa-paper-plane"></i> Send to All Users';
+    }).catch(err => {
+      showToast('Error: ' + err.message);
+      this.disabled = false;
+      this.innerHTML = '<i class="fas fa-paper-plane"></i> Send to All Users';
+    });
+  });
+
+  adminNotifInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') adminSendNotifBtn.click();
   });
 
   // ---- LUCKY BOX ----
@@ -1028,7 +1321,6 @@
   });
 
   settingsBtn.addEventListener('click', function() { showToast('⚙️ Settings: Dark, Sound, Vibration'); });
-  adminPanelTrigger.addEventListener('click', function() { showToast('🔐 Admin panel - Coming Soon'); });
 
   // Auto-login
   auth.onAuthStateChanged(user => {
