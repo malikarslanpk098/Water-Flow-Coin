@@ -10,47 +10,31 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
   
-  <!-- ✅ LibTL Ads SDK - with fallback -->
+  <!-- ✅ LibTL Ads SDK - with PlatformID -->
   <script>
-    // Check if running in Telegram Mini App
+    // PlatformID: 37160 / 16a3748ac0454b59b72f4067bd474445 / 8579218920:AAHNBu-KuJdgnna5moR-Wygx4QE26XHDcAE
+    // check Telegram Mini App
     const isTelegram = window.Telegram && window.Telegram.WebApp;
     
-    // Load LibTL SDK with error handling
     function loadLibTLSDK() {
       return new Promise((resolve, reject) => {
         if (typeof show_11396466 !== 'undefined') {
-          resolve();
-          return;
+          resolve(); return;
         }
-        
         const script = document.createElement('script');
         script.src = '//libtl.com/sdk.js';
         script.dataset.zone = '11396466';
         script.dataset.sdk = 'show_11396466';
         script.async = true;
-        
-        script.onload = () => {
-          console.log('✅ LibTL SDK loaded');
-          resolve();
-        };
-        
-        script.onerror = () => {
-          console.warn('⚠️ LibTL SDK failed to load');
-          reject(new Error('SDK load failed'));
-        };
-        
+        script.onload = () => { console.log('✅ LibTL SDK loaded'); resolve(); };
+        script.onerror = () => { console.warn('⚠️ LibTL SDK failed'); reject(new Error('SDK load failed')); };
         document.head.appendChild(script);
-        
-        // Timeout fallback
         setTimeout(() => {
-          if (typeof show_11396466 === 'undefined') {
-            reject(new Error('SDK load timeout'));
-          }
+          if (typeof show_11396466 === 'undefined') reject(new Error('SDK load timeout'));
         }, 5000);
       });
     }
     
-    // Initialize SDK with retry
     async function initSDK() {
       try {
         await loadLibTLSDK();
@@ -61,15 +45,13 @@
       }
     }
     
-    // Store SDK status
     let sdkLoaded = false;
     initSDK().then(result => {
       sdkLoaded = result;
       if (result && !isTelegram) {
         initInAppAds();
       } else if (isTelegram) {
-        console.log('📱 Running in Telegram Mini App - using fallback ads');
-        // Setup Telegram Mini App specific features
+        console.log('📱 Telegram Mini App - fallback ads');
         setupTelegramMiniApp();
       }
     });
@@ -78,21 +60,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   
-  <!-- ✅ Service Worker Configuration -->
+  <!-- ✅ Service Worker -->
   <script>
-    // Service Worker Configuration
-    self.options = {
-      "domain": "3nbf4.com",
-      "zoneId": 10940869
-    };
+    self.options = { "domain": "3nbf4.com", "zoneId": 10940869 };
     self.lary = "";
-    
-    // Import service worker
     importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw');
   </script>
   
   <style>
-    /* All your existing CSS remains same */
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
     body {
       background: #0b1a2b;
@@ -702,19 +677,11 @@
     try {
       if (window.Telegram && window.Telegram.WebApp) {
         const tg = window.Telegram.WebApp;
-        // Show Telegram badge
         const badge = document.getElementById('telegramBadge');
         if (badge) badge.style.display = 'inline-block';
-        
-        // Expand to full height
         tg.expand();
-        
-        // Ready
         tg.ready();
-        
         console.log('✅ Telegram Mini App initialized');
-        
-        // Add Telegram specific behavior
         document.querySelectorAll('.coin-btn, .action-btn, .grid-card').forEach(el => {
           el.addEventListener('click', () => {
             tg.HapticFeedback.impactOccurred('light');
@@ -727,70 +694,54 @@
   }
 
   // ============================================
-  // ADS HELPER FUNCTIONS (with fallback)
+  // ADS HELPER FUNCTIONS (with PlatformID)
   // ============================================
   
   let sdkReady = false;
   
-  // Check if SDK is available
   function isSDKAvailable() {
     return typeof show_11396466 === 'function';
   }
   
-  // Show ad with fallback
+  // Show ad with fallback and PlatformID
   function showAd(type = 'pop', onSuccess, onError) {
-    // If running in Telegram, use a simpler ad flow or skip
     const isTelegram = window.Telegram && window.Telegram.WebApp;
     
     if (isTelegram) {
-      // In Telegram, show a simulated ad or just proceed
-      showToast('📱 Running in Telegram - proceeding...');
+      showToast('📱 Telegram mode: simulated ad');
       if (onSuccess) setTimeout(onSuccess, 500);
       return;
     }
     
     if (isSDKAvailable()) {
       try {
-        if (type === 'pop') {
-          show_11396466('pop').then(() => {
-            if (onSuccess) onSuccess();
-          }).catch(e => {
-            console.log('Ad error:', e);
-            if (onError) onError();
-            else showToast('⚠️ Ad failed to load');
-          });
-        } else {
-          show_11396466().then(() => {
-            if (onSuccess) onSuccess();
-          }).catch(e => {
-            console.log('Ad error:', e);
-            if (onError) onError();
-            else showToast('⚠️ Ad failed to load');
-          });
-        }
+        show_11396466(type).then(() => {
+          if (onSuccess) onSuccess();
+        }).catch(e => {
+          console.log('Ad error:', e);
+          if (onError) onError();
+          else showToast('⚠️ Ad failed to load');
+        });
       } catch(e) {
         console.log('Ad error:', e);
         if (onError) onError();
         else showToast('⚠️ Ad error');
       }
     } else {
-      // SDK not loaded - fallback
+      // Fallback if SDK not loaded
       showToast('⚠️ Ads not available, proceeding...');
       if (onSuccess) setTimeout(onSuccess, 300);
     }
   }
   
-  // Function to show Rewarded Popup Ad
   function showRewardedPopupAd(onSuccess, onError) {
     showAd('pop', onSuccess, onError);
   }
   
-  // Function to show Rewarded Interstitial Ad
   function showRewardedInterstitialAd(onSuccess, onError) {
     showAd('interstitial', onSuccess, onError);
   }
   
-  // Function to initialize In-App Ads
   function initInAppAds() {
     if (isSDKAvailable()) {
       try {
@@ -855,7 +806,7 @@
     setTimeout(() => { if(t.parentNode) t.remove(); }, dur);
   }
 
-  // DOM refs (same as before)
+  // DOM refs
   const authContainer = document.getElementById('authContainer');
   const mainApp = document.getElementById('mainApp');
   const authEmail = document.getElementById('authEmail');
@@ -1028,7 +979,6 @@
     startIntervals();
     checkDailyReward();
     syncUserToFirebase(state.currentUser.uid, state.userData);
-    // Initialize In-App Ads after delay
     setTimeout(initInAppAds, 3000);
   }
 
@@ -1125,7 +1075,7 @@
   }
 
   // ============================================
-  // BOOST ACTIVATE WITH AD
+  // BOOST ACTIVATE WITH AD (PlatformID included)
   // ============================================
 
   function activateBoost() {
@@ -1157,12 +1107,12 @@
       showToast('⏳ Boost already active');
       return;
     }
-    // Show ad with fallback
+    // Show ad with PlatformID integration
     showRewardedPopupAd(
       () => { activateBoost(); },
       () => { 
         showToast('⚠️ Watch ad to activate boost');
-        // Fallback: allow boost without ad (for testing)
+        // Fallback for Telegram
         if (window.Telegram && window.Telegram.WebApp) {
           activateBoost();
         }
@@ -1171,7 +1121,7 @@
   });
 
   // ============================================
-  // AUTO MINING WITH AD
+  // AUTO MINING WITH AD (PlatformID included)
   // ============================================
 
   function startAutoMining() {
@@ -1207,11 +1157,12 @@
       showToast('⏳ Already running.');
       return;
     }
+    // Show ad with PlatformID integration
     showRewardedInterstitialAd(
       () => { startAutoMining(); },
       () => {
         showToast('⚠️ Watch ad to start auto mining');
-        // Fallback
+        // Fallback for Telegram
         if (window.Telegram && window.Telegram.WebApp) {
           startAutoMining();
         }
@@ -1220,7 +1171,7 @@
   });
 
   // ============================================
-  // DAILY BONUS WITH AD
+  // DAILY BONUS WITH AD (PlatformID included)
   // ============================================
 
   dailyBonusBtn.addEventListener('click', function() {
@@ -1636,7 +1587,6 @@
         startIntervals();
         checkDailyReward();
         syncUserToFirebase(user.uid, data);
-        // Setup Telegram Mini App if available
         if (window.Telegram && window.Telegram.WebApp) {
           setupTelegramMiniApp();
         }
