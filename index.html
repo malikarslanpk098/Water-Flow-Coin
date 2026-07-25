@@ -426,6 +426,7 @@
     .admin-header-row h3 { font-size: 18px; font-weight: 700; }
     .admin-header-row h3 i { color: #00c6ff; margin-right: 8px; }
 
+    /* AD CONTAINER - NO IFRAME, 100% CUSTOM */
     .ad-container {
       position: fixed;
       top: 0;
@@ -434,11 +435,12 @@
       height: 100%;
       z-index: 9999;
       background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(20px);
       display: none;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      padding: 20px;
+      padding: 30px 20px;
     }
     .ad-container.active {
       display: flex;
@@ -455,99 +457,168 @@
       border-radius: 50%;
       cursor: pointer;
       z-index: 10;
+      transition: 0.15s;
     }
-    .ad-container .ad-close-btn:active { transform: scale(0.9); }
+    .ad-container .ad-close-btn:active { transform: scale(0.9); background: rgba(255,70,70,0.6); }
     .ad-container .ad-label {
       color: #fff;
-      font-size: 18px;
-      margin-bottom: 10px;
-      opacity: 0.9;
+      font-size: 16px;
+      margin-bottom: 8px;
+      opacity: 0.8;
     }
     .ad-container .ad-platform {
       color: #ffd93d;
-      font-size: 14px;
-      margin-bottom: 15px;
+      font-size: 13px;
+      margin-bottom: 20px;
       background: rgba(0,0,0,0.3);
       padding: 4px 16px;
       border-radius: 20px;
     }
-    #adFrame {
-      width: 95%;
-      max-width: 420px;
-      height: 65vh;
-      max-height: 500px;
-      border: none;
-      border-radius: 16px;
-      background: #1a1a2e;
-      border: 2px solid rgba(0,198,255,0.2);
-    }
-    .ad-progress {
-      color: #fff;
-      margin-top: 15px;
-      font-size: 14px;
-      opacity: 0.7;
-    }
-    .ad-timer {
-      color: #00c6ff;
-      font-weight: 700;
-      font-size: 22px;
-      margin-top: 8px;
-      background: rgba(0,0,0,0.3);
-      padding: 4px 20px;
-      border-radius: 30px;
-    }
-    .ad-reward-info {
-      color: #ffd93d;
-      font-size: 13px;
-      margin-top: 8px;
-      opacity: 0.8;
-    }
-    /* Ad creative */
+    /* Ad Creative - Full Custom */
     .ad-creative {
       width: 95%;
-      max-width: 420px;
-      min-height: 300px;
-      background: linear-gradient(145deg, #1a3a5a, #0a1a2a);
-      border-radius: 16px;
-      border: 2px solid rgba(0,198,255,0.2);
+      max-width: 380px;
+      min-height: 350px;
+      background: linear-gradient(145deg, #0a2a44, #0b1a2b);
+      border-radius: 24px;
+      border: 2px solid rgba(0,198,255,0.3);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 30px 20px;
+      padding: 35px 25px;
       text-align: center;
+      box-shadow: 0 0 60px rgba(0,198,255,0.1);
+      position: relative;
+      overflow: hidden;
     }
-    .ad-creative .brand {
-      font-size: 28px;
-      font-weight: 700;
+    .ad-creative::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(0,198,255,0.05), transparent 70%);
+      animation: adGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes adGlow {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(10%, 10%) scale(1.2); }
+    }
+    .ad-creative .brand-icon {
+      font-size: 64px;
       color: #00c6ff;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .ad-creative .brand-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+    .ad-creative .brand-name span {
+      color: #00c6ff;
     }
     .ad-creative .tagline {
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.5);
       font-size: 14px;
-      margin-bottom: 15px;
-    }
-    .ad-creative .icon-large {
-      font-size: 60px;
-      color: #ffd93d;
-      margin-bottom: 15px;
+      margin: 6px 0 18px;
+      position: relative;
+      z-index: 1;
     }
     .ad-creative .timer-big {
-      font-size: 48px;
+      font-size: 56px;
       font-weight: 700;
       color: #00c6ff;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 30px rgba(0,198,255,0.3);
+      background: rgba(0,0,0,0.3);
+      padding: 5px 30px;
+      border-radius: 20px;
+      min-width: 80px;
+    }
+    .ad-creative .timer-label {
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
     }
     .ad-creative .cta-btn {
-      margin-top: 15px;
-      padding: 12px 40px;
-      border-radius: 30px;
+      margin-top: 18px;
+      padding: 14px 50px;
+      border-radius: 50px;
       background: linear-gradient(135deg, #0099ff, #00c6ff);
       border: none;
       color: white;
       font-weight: 700;
       font-size: 16px;
+      cursor: not-allowed;
+      opacity: 0.6;
+      position: relative;
+      z-index: 1;
+      transition: 0.3s;
+      box-shadow: 0 0 30px rgba(0,150,255,0.2);
+    }
+    .ad-creative .cta-btn.active {
+      opacity: 1;
       cursor: pointer;
+      background: linear-gradient(135deg, #00ff88, #00cc66);
+      box-shadow: 0 0 40px rgba(0,255,136,0.3);
+    }
+    .ad-creative .cta-btn.active:hover {
+      transform: scale(1.05);
+    }
+    .ad-creative .sponsored {
+      color: rgba(255,255,255,0.2);
+      font-size: 11px;
+      margin-top: 15px;
+      position: relative;
+      z-index: 1;
+    }
+    .ad-creative .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      margin-top: 15px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .ad-creative .progress-bar .fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0099ff, #00c6ff);
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .ad-progress {
+      color: #fff;
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.6;
+    }
+    .ad-reward-info {
+      color: #ffd93d;
+      font-size: 13px;
+      margin-top: 6px;
+      opacity: 0.8;
+    }
+    .ad-counter {
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      margin-top: 10px;
     }
   </style>
 </head>
@@ -623,28 +694,31 @@
   </div>
 </div>
 
-<!-- AD CONTAINER - Custom Ad Creative -->
+<!-- AD CONTAINER - 100% CUSTOM, NO IFRAME -->
 <div class="ad-container" id="adContainer">
   <button class="ad-close-btn" id="adCloseBtn">✕</button>
   <div class="ad-label">📺 Watching ad for reward...</div>
   <div class="ad-platform">🎯 Platform ID: 37160</div>
   
-  <!-- Custom Ad Creative (No iframe, no blocked websites) -->
   <div class="ad-creative" id="adCreative">
-    <div class="icon-large">💎</div>
-    <div class="brand">Water Flow Coin</div>
-    <div class="tagline">🚀 Earn rewards by watching this ad!</div>
-    <div class="timer-big" id="adTimerDisplay">5s</div>
-    <div style="color:rgba(255,255,255,0.5); font-size:12px; margin-top:5px;">Ad will complete in</div>
-    <button class="cta-btn" id="adCtaBtn" style="opacity:0.5; cursor:not-allowed;">⏳ Watching...</button>
-    <div style="color:rgba(255,255,255,0.3); font-size:11px; margin-top:10px;">Sponsored content • Platform 37160</div>
+    <div class="brand-icon">💎</div>
+    <div class="brand-name">Water <span>Flow</span> Coin</div>
+    <div class="tagline">🚀 Watch & Earn Rewards!</div>
+    <div class="timer-big" id="adTimerDisplay">5</div>
+    <div class="timer-label">seconds remaining</div>
+    <button class="cta-btn" id="adCtaBtn">⏳ Watching...</button>
+    <div class="progress-bar">
+      <div class="fill" id="adProgressFill"></div>
+    </div>
+    <div class="sponsored">Sponsored Content • GramAds Platform 37160</div>
   </div>
   
   <div class="ad-progress" id="adProgress">⏳ Loading ad...</div>
   <div class="ad-reward-info">🏆 Reward: 5x Speed Boost for 60s</div>
+  <div class="ad-counter" id="adCounter">Ad 1/2</div>
 </div>
 
-<!-- REST OF POPUPS (SAME AS BEFORE) -->
+<!-- REST OF POPUPS -->
 <div id="luckyPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="luckyClose"><i class="fas fa-times"></i></span>
@@ -753,7 +827,6 @@
   // ===== GRAMADS CONFIG =====
   const GRAMADS_API_KEY = "16a3748ac0454b59b72f4067bd474445";
   const GRAMADS_API_URL = "https://api.gramads.net/ad/SendPost";
-  const TELEGRAM_BOT_TOKEN = "8579218920:AAHNBu-KuJdgnna5moR-Wygx4QE26XHDcAE";
   const PLATFORM_ID = "37160";
 
   // ===== STATE =====
@@ -778,13 +851,15 @@
     setTimeout(() => { if(t.parentNode) t.remove(); }, dur);
   }
 
-  // ===== PLAY AD - NO IFRAME, CUSTOM CREATIVE =====
+  // ===== PLAY AD - 100% CUSTOM, NO IFRAME =====
   function playAd(callback) {
     const container = document.getElementById('adContainer');
-    const progress = document.getElementById('adProgress');
     const timerDisplay = document.getElementById('adTimerDisplay');
     const ctaBtn = document.getElementById('adCtaBtn');
     const closeBtn = document.getElementById('adCloseBtn');
+    const progressFill = document.getElementById('adProgressFill');
+    const progressText = document.getElementById('adProgress');
+    const counter = document.getElementById('adCounter');
 
     if (isAdPlaying) {
       if (callback) callback();
@@ -793,7 +868,7 @@
 
     isAdPlaying = true;
     container.classList.add('active');
-    progress.textContent = `📺 GramAds Platform ${PLATFORM_ID}`;
+    progressText.textContent = `📺 GramAds Platform ${PLATFORM_ID}`;
 
     // Send ad via Telegram if user has Chat ID
     const u = state.userData;
@@ -807,42 +882,40 @@
         body: JSON.stringify({ SendToChatId: u.telegramChatId })
       }).then(res => res.json()).then(data => {
         console.log('GramAds sent:', data);
-        if (data && data.success) {
-          progress.textContent = '✅ Ad sent to Telegram bot!';
-        }
       }).catch(err => console.error('GramAds error:', err));
     }
 
     let adDuration = 5;
     let timeLeft = adDuration;
-    timerDisplay.textContent = `${timeLeft}s`;
+    timerDisplay.textContent = timeLeft;
     ctaBtn.textContent = '⏳ Watching...';
-    ctaBtn.style.opacity = '0.5';
-    ctaBtn.style.cursor = 'not-allowed';
+    ctaBtn.className = 'cta-btn';
+    progressFill.style.width = '0%';
 
     if (adTimerInterval) clearInterval(adTimerInterval);
     adTimerInterval = setInterval(() => {
       timeLeft--;
-      timerDisplay.textContent = `${timeLeft}s`;
+      timerDisplay.textContent = timeLeft;
+      const progress = ((adDuration - timeLeft) / adDuration) * 100;
+      progressFill.style.width = Math.min(progress, 100) + '%';
+      
       if (timeLeft <= 0) {
         clearInterval(adTimerInterval);
         adTimerInterval = null;
-        timerDisplay.textContent = '✅ Done!';
+        timerDisplay.textContent = '✅';
         ctaBtn.textContent = '✅ Reward Earned!';
-        ctaBtn.style.opacity = '1';
-        ctaBtn.style.cursor = 'default';
-        ctaBtn.style.background = 'linear-gradient(135deg, #00ff88, #00cc66)';
-        progress.textContent = '✅ Ad completed! Getting reward...';
+        ctaBtn.className = 'cta-btn active';
+        progressFill.style.width = '100%';
+        progressText.textContent = '✅ Ad completed! Getting reward...';
         
         setTimeout(() => {
           container.classList.remove('active');
           isAdPlaying = false;
-          timerDisplay.textContent = '5s';
+          timerDisplay.textContent = '5';
           ctaBtn.textContent = '⏳ Watching...';
-          ctaBtn.style.opacity = '0.5';
-          ctaBtn.style.cursor = 'not-allowed';
-          ctaBtn.style.background = 'linear-gradient(135deg, #0099ff, #00c6ff)';
-          progress.textContent = '⏳ Loading ad...';
+          ctaBtn.className = 'cta-btn';
+          progressFill.style.width = '0%';
+          progressText.textContent = '⏳ Loading ad...';
           if (callback) callback();
         }, 600);
       }
@@ -855,12 +928,11 @@
         adTimerInterval = null;
       }
       isAdPlaying = false;
-      timerDisplay.textContent = '5s';
+      timerDisplay.textContent = '5';
       ctaBtn.textContent = '⏳ Watching...';
-      ctaBtn.style.opacity = '0.5';
-      ctaBtn.style.cursor = 'not-allowed';
-      ctaBtn.style.background = 'linear-gradient(135deg, #0099ff, #00c6ff)';
-      progress.textContent = '⏳ Loading ad...';
+      ctaBtn.className = 'cta-btn';
+      progressFill.style.width = '0%';
+      progressText.textContent = '⏳ Loading ad...';
       closeBtn.removeEventListener('click', closeHandler);
       showToast('⏹️ Ad skipped');
       if (callback) callback();
@@ -880,6 +952,7 @@
         return;
       }
       const adIndex = completed + 1;
+      document.getElementById('adCounter').textContent = `Ad ${adIndex}/${count}`;
       document.getElementById('adProgress').textContent = `📺 Ad ${adIndex}/${count}`;
       playAd(() => {
         completed++;
