@@ -4,12 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Water Flow Coin</title>
+  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  
+  <!-- ✅ LibTL Ads SDK -->
+  <script src='//libtl.com/sdk.js' data-zone='11396466' data-sdk='show_11396466'></script>
+  
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
+    /* All your existing CSS remains same */
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
     body {
       background: #0b1a2b;
@@ -425,209 +431,15 @@
     }
     .admin-header-row h3 { font-size: 18px; font-weight: 700; }
     .admin-header-row h3 i { color: #00c6ff; margin-right: 8px; }
-
-    /* AD CONTAINER - NO IFRAME, 100% CUSTOM */
-    .ad-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 9999;
-      background: rgba(0,0,0,0.95);
-      backdrop-filter: blur(20px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 30px 20px;
-    }
-    .ad-container.active {
-      display: flex;
-    }
-    .ad-container .ad-close-btn {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      background: rgba(255,70,70,0.3);
-      border: 2px solid rgba(255,70,70,0.5);
-      color: white;
-      font-size: 20px;
-      padding: 8px 14px;
-      border-radius: 50%;
-      cursor: pointer;
-      z-index: 10;
-      transition: 0.15s;
-    }
-    .ad-container .ad-close-btn:active { transform: scale(0.9); background: rgba(255,70,70,0.6); }
-    .ad-container .ad-label {
-      color: #fff;
-      font-size: 16px;
-      margin-bottom: 8px;
-      opacity: 0.8;
-    }
-    .ad-container .ad-platform {
-      color: #ffd93d;
-      font-size: 13px;
-      margin-bottom: 20px;
-      background: rgba(0,0,0,0.3);
-      padding: 4px 16px;
-      border-radius: 20px;
-    }
-    /* Ad Creative - Full Custom */
-    .ad-creative {
-      width: 95%;
-      max-width: 380px;
-      min-height: 350px;
-      background: linear-gradient(145deg, #0a2a44, #0b1a2b);
-      border-radius: 24px;
-      border: 2px solid rgba(0,198,255,0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 35px 25px;
-      text-align: center;
-      box-shadow: 0 0 60px rgba(0,198,255,0.1);
-      position: relative;
-      overflow: hidden;
-    }
-    .ad-creative::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle at 30% 30%, rgba(0,198,255,0.05), transparent 70%);
-      animation: adGlow 4s ease-in-out infinite alternate;
-    }
-    @keyframes adGlow {
-      0% { transform: translate(0,0) scale(1); }
-      100% { transform: translate(10%, 10%) scale(1.2); }
-    }
-    .ad-creative .brand-icon {
-      font-size: 64px;
-      color: #00c6ff;
-      margin-bottom: 8px;
-      position: relative;
-      z-index: 1;
-      animation: floatIcon 3s ease-in-out infinite;
-    }
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    .ad-creative .brand-name {
-      font-size: 26px;
-      font-weight: 700;
-      color: #fff;
-      position: relative;
-      z-index: 1;
-    }
-    .ad-creative .brand-name span {
-      color: #00c6ff;
-    }
-    .ad-creative .tagline {
-      color: rgba(255,255,255,0.5);
-      font-size: 14px;
-      margin: 6px 0 18px;
-      position: relative;
-      z-index: 1;
-    }
-    .ad-creative .timer-big {
-      font-size: 56px;
-      font-weight: 700;
-      color: #00c6ff;
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 0 30px rgba(0,198,255,0.3);
-      background: rgba(0,0,0,0.3);
-      padding: 5px 30px;
-      border-radius: 20px;
-      min-width: 80px;
-    }
-    .ad-creative .timer-label {
-      color: rgba(255,255,255,0.4);
-      font-size: 12px;
-      margin-top: 4px;
-      position: relative;
-      z-index: 1;
-    }
-    .ad-creative .cta-btn {
-      margin-top: 18px;
-      padding: 14px 50px;
-      border-radius: 50px;
-      background: linear-gradient(135deg, #0099ff, #00c6ff);
-      border: none;
-      color: white;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: not-allowed;
-      opacity: 0.6;
-      position: relative;
-      z-index: 1;
-      transition: 0.3s;
-      box-shadow: 0 0 30px rgba(0,150,255,0.2);
-    }
-    .ad-creative .cta-btn.active {
-      opacity: 1;
-      cursor: pointer;
-      background: linear-gradient(135deg, #00ff88, #00cc66);
-      box-shadow: 0 0 40px rgba(0,255,136,0.3);
-    }
-    .ad-creative .cta-btn.active:hover {
-      transform: scale(1.05);
-    }
-    .ad-creative .sponsored {
-      color: rgba(255,255,255,0.2);
-      font-size: 11px;
-      margin-top: 15px;
-      position: relative;
-      z-index: 1;
-    }
-    .ad-creative .progress-bar {
-      width: 100%;
-      height: 4px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 4px;
-      margin-top: 15px;
-      overflow: hidden;
-      position: relative;
-      z-index: 1;
-    }
-    .ad-creative .progress-bar .fill {
-      height: 100%;
-      background: linear-gradient(90deg, #0099ff, #00c6ff);
-      border-radius: 4px;
-      width: 0%;
-      transition: width 0.3s;
-    }
-    .ad-progress {
-      color: #fff;
-      margin-top: 15px;
-      font-size: 13px;
-      opacity: 0.6;
-    }
-    .ad-reward-info {
-      color: #ffd93d;
-      font-size: 13px;
-      margin-top: 6px;
-      opacity: 0.8;
-    }
-    .ad-counter {
-      color: rgba(255,255,255,0.5);
-      font-size: 13px;
-      margin-top: 10px;
-    }
   </style>
 </head>
 <body>
 <div id="app">
   <div class="bubble bubble1"></div><div class="bubble bubble2"></div><div class="bubble bubble3"></div>
 
+  <!-- AUTH CARD -->
   <div id="authContainer" class="auth-card">
-    <h2><i class="fas fa-water"></i> Water Flow Coin</h2>
+    <h2><i class="fas fa-water"></i> Welcome Water Flow Coin</h2>
     <div class="subtitle" id="authSub">Login or Register to start earning</div>
     <input class="auth-input" id="authEmail" placeholder="Email address" type="email">
     <input class="auth-input" id="authPassword" placeholder="Password" type="password">
@@ -637,6 +449,7 @@
     <div class="auth-switch" id="authSwitch">Don't have an account? <span id="authToggle">Register</span></div>
   </div>
 
+  <!-- MAIN APP -->
   <div id="mainApp" class="hidden">
     <div class="user-header">
       <div class="user-info">
@@ -667,12 +480,12 @@
     <div class="boost-area">
       <div class="boost-label"><i class="fas fa-bolt"></i> Speed Boost</div>
       <div class="boost-timer" id="boostTimerDisplay">⚡ 1x</div>
-      <button class="action-btn" style="padding:6px 14px; border-radius:30px; flex:none;" id="boostActivateBtn"><i class="fas fa-play"></i> 2 ads</button>
+      <button class="action-btn" style="padding:6px 14px; border-radius:30px; flex:none;" id="boostActivateBtn"><i class="fas fa-play"></i> Watch Ad</button>
     </div>
     <div class="boost-area" style="margin-top:0; border-top:1px solid rgba(0,198,255,0.05);">
       <div class="boost-label"><i class="fas fa-robot"></i> Auto Mining</div>
       <div class="boost-timer" id="autoMiningTimer">⏳ 00:00</div>
-      <button class="action-btn" style="padding:6px 14px; border-radius:30px; flex:none;" id="autoMiningBtn"><i class="fas fa-play"></i> start</button>
+      <button class="action-btn" style="padding:6px 14px; border-radius:30px; flex:none;" id="autoMiningBtn"><i class="fas fa-play"></i> Watch Ad</button>
     </div>
     <div class="action-row">
       <button class="action-btn primary-btn" id="withdrawBtn"><i class="fas fa-arrow-up-right-from-square"></i> Withdraw</button>
@@ -694,31 +507,7 @@
   </div>
 </div>
 
-<!-- AD CONTAINER - 100% CUSTOM, NO IFRAME -->
-<div class="ad-container" id="adContainer">
-  <button class="ad-close-btn" id="adCloseBtn">✕</button>
-  <div class="ad-label">📺 Watching ad for reward...</div>
-  <div class="ad-platform">🎯 Platform ID: 37160</div>
-  
-  <div class="ad-creative" id="adCreative">
-    <div class="brand-icon">💎</div>
-    <div class="brand-name">Water <span>Flow</span> Coin</div>
-    <div class="tagline">🚀 Watch & Earn Rewards!</div>
-    <div class="timer-big" id="adTimerDisplay">5</div>
-    <div class="timer-label">seconds remaining</div>
-    <button class="cta-btn" id="adCtaBtn">⏳ Watching...</button>
-    <div class="progress-bar">
-      <div class="fill" id="adProgressFill"></div>
-    </div>
-    <div class="sponsored">Sponsored Content • GramAds Platform 37160</div>
-  </div>
-  
-  <div class="ad-progress" id="adProgress">⏳ Loading ad...</div>
-  <div class="ad-reward-info">🏆 Reward: 5x Speed Boost for 60s</div>
-  <div class="ad-counter" id="adCounter">Ad 1/2</div>
-</div>
-
-<!-- REST OF POPUPS -->
+<!-- LUCKY BOX POPUP -->
 <div id="luckyPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="luckyClose"><i class="fas fa-times"></i></span>
@@ -729,6 +518,7 @@
   </div>
 </div>
 
+<!-- SPIN WHEEL POPUP -->
 <div id="spinPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="spinClose"><i class="fas fa-times"></i></span>
@@ -744,6 +534,7 @@
   </div>
 </div>
 
+<!-- LEADERBOARD POPUP -->
 <div id="leaderboardPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="leaderboardClose"><i class="fas fa-times"></i></span>
@@ -753,6 +544,7 @@
   </div>
 </div>
 
+<!-- REFERRAL POPUP -->
 <div id="referralPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="referralClose"><i class="fas fa-times"></i></span>
@@ -766,6 +558,7 @@
   </div>
 </div>
 
+<!-- WITHDRAW POPUP -->
 <div id="withdrawPage" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="withdrawClose"><i class="fas fa-times"></i></span>
@@ -779,6 +572,7 @@
   </div>
 </div>
 
+<!-- ADMIN PANEL POPUP -->
 <div id="adminPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="adminClose"><i class="fas fa-times"></i></span>
@@ -808,10 +602,11 @@
   </div>
 </div>
 
+<!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-  // ===== FIREBASE CONFIG =====
+  // Firebase Config
   const firebaseConfig = {
     apiKey: "AIzaSyB5H0uxL9FHa7l5wj62pL7bd5QA0Zs9XGc",
     authDomain: "zemo-coin.firebaseapp.com",
@@ -824,12 +619,7 @@
   const auth = firebase.auth();
   const db = firebase.database();
 
-  // ===== GRAMADS CONFIG =====
-  const GRAMADS_API_KEY = "16a3748ac0454b59b72f4067bd474445";
-  const GRAMADS_API_URL = "https://api.gramads.net/ad/SendPost";
-  const PLATFORM_ID = "37160";
-
-  // ===== STATE =====
+  // State
   const LS = localStorage;
   let state = {
     currentUser: null,
@@ -839,8 +629,14 @@
   const ADMIN_PIN = "6262777";
   let adminUnlocked = false;
   let adminUsersRef = null;
-  let isAdPlaying = false;
-  let adTimerInterval = null;
+
+  function loadUserData(uid) {
+    try { const d = LS.getItem('wf_user_' + uid); if (d) return JSON.parse(d); } catch(e) {}
+    return null;
+  }
+  function saveUserData(uid, data) {
+    LS.setItem('wf_user_' + uid, JSON.stringify(data));
+  }
 
   function showToast(msg, dur=2800) {
     const c = document.getElementById('toastContainer');
@@ -851,127 +647,7 @@
     setTimeout(() => { if(t.parentNode) t.remove(); }, dur);
   }
 
-  // ===== PLAY AD - 100% CUSTOM, NO IFRAME =====
-  function playAd(callback) {
-    const container = document.getElementById('adContainer');
-    const timerDisplay = document.getElementById('adTimerDisplay');
-    const ctaBtn = document.getElementById('adCtaBtn');
-    const closeBtn = document.getElementById('adCloseBtn');
-    const progressFill = document.getElementById('adProgressFill');
-    const progressText = document.getElementById('adProgress');
-    const counter = document.getElementById('adCounter');
-
-    if (isAdPlaying) {
-      if (callback) callback();
-      return;
-    }
-
-    isAdPlaying = true;
-    container.classList.add('active');
-    progressText.textContent = `📺 GramAds Platform ${PLATFORM_ID}`;
-
-    // Send ad via Telegram if user has Chat ID
-    const u = state.userData;
-    if (u && u.telegramChatId) {
-      fetch(GRAMADS_API_URL, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${GRAMADS_API_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ SendToChatId: u.telegramChatId })
-      }).then(res => res.json()).then(data => {
-        console.log('GramAds sent:', data);
-      }).catch(err => console.error('GramAds error:', err));
-    }
-
-    let adDuration = 5;
-    let timeLeft = adDuration;
-    timerDisplay.textContent = timeLeft;
-    ctaBtn.textContent = '⏳ Watching...';
-    ctaBtn.className = 'cta-btn';
-    progressFill.style.width = '0%';
-
-    if (adTimerInterval) clearInterval(adTimerInterval);
-    adTimerInterval = setInterval(() => {
-      timeLeft--;
-      timerDisplay.textContent = timeLeft;
-      const progress = ((adDuration - timeLeft) / adDuration) * 100;
-      progressFill.style.width = Math.min(progress, 100) + '%';
-      
-      if (timeLeft <= 0) {
-        clearInterval(adTimerInterval);
-        adTimerInterval = null;
-        timerDisplay.textContent = '✅';
-        ctaBtn.textContent = '✅ Reward Earned!';
-        ctaBtn.className = 'cta-btn active';
-        progressFill.style.width = '100%';
-        progressText.textContent = '✅ Ad completed! Getting reward...';
-        
-        setTimeout(() => {
-          container.classList.remove('active');
-          isAdPlaying = false;
-          timerDisplay.textContent = '5';
-          ctaBtn.textContent = '⏳ Watching...';
-          ctaBtn.className = 'cta-btn';
-          progressFill.style.width = '0%';
-          progressText.textContent = '⏳ Loading ad...';
-          if (callback) callback();
-        }, 600);
-      }
-    }, 1000);
-
-    const closeHandler = function() {
-      container.classList.remove('active');
-      if (adTimerInterval) {
-        clearInterval(adTimerInterval);
-        adTimerInterval = null;
-      }
-      isAdPlaying = false;
-      timerDisplay.textContent = '5';
-      ctaBtn.textContent = '⏳ Watching...';
-      ctaBtn.className = 'cta-btn';
-      progressFill.style.width = '0%';
-      progressText.textContent = '⏳ Loading ad...';
-      closeBtn.removeEventListener('click', closeHandler);
-      showToast('⏹️ Ad skipped');
-      if (callback) callback();
-    };
-    closeBtn.addEventListener('click', closeHandler);
-  }
-
-  function playAds(count, callback) {
-    if (count <= 0) {
-      if (callback) callback();
-      return;
-    }
-    let completed = 0;
-    function playNext() {
-      if (completed >= count) {
-        if (callback) callback();
-        return;
-      }
-      const adIndex = completed + 1;
-      document.getElementById('adCounter').textContent = `Ad ${adIndex}/${count}`;
-      document.getElementById('adProgress').textContent = `📺 Ad ${adIndex}/${count}`;
-      playAd(() => {
-        completed++;
-        playNext();
-      });
-    }
-    playNext();
-  }
-
-  // ===== LOAD USER DATA =====
-  function loadUserData(uid) {
-    try { const d = LS.getItem('wf_user_' + uid); if (d) return JSON.parse(d); } catch(e) {}
-    return null;
-  }
-  function saveUserData(uid, data) {
-    LS.setItem('wf_user_' + uid, JSON.stringify(data));
-  }
-
-  // ===== DOM REFS =====
+  // DOM refs
   const authContainer = document.getElementById('authContainer');
   const mainApp = document.getElementById('mainApp');
   const authEmail = document.getElementById('authEmail');
@@ -1005,6 +681,7 @@
   const adminPanelTrigger = document.getElementById('adminPanelTrigger');
   const logoutBtn = document.getElementById('logoutBtn');
 
+  // Admin popup
   const adminPopup = document.getElementById('adminPopup');
   const adminClose = document.getElementById('adminClose');
   const adminPinSection = document.getElementById('adminPinSection');
@@ -1021,6 +698,7 @@
   const adminNotifInput = document.getElementById('adminNotifInput');
   const adminSendNotifBtn = document.getElementById('adminSendNotifBtn');
 
+  // Popups
   const luckyPopup = document.getElementById('luckyPopup');
   const luckyClose = document.getElementById('luckyClose');
   const luckyGrid = document.getElementById('luckyGrid');
@@ -1037,6 +715,7 @@
   const referralClose = document.getElementById('referralClose');
   const referralLinkInput = document.getElementById('referralLinkInput');
   const copyReferralBtn = document.getElementById('copyReferralBtn');
+
   const withdrawPage = document.getElementById('withdrawPage');
   const withdrawClose = document.getElementById('withdrawClose');
   const withdrawUsername = document.getElementById('withdrawUsername');
@@ -1045,7 +724,198 @@
   const withdrawSubmit = document.getElementById('withdrawSubmit');
   const withdrawStatus = document.getElementById('withdrawStatus');
 
-  // ===== AUTH =====
+  // ============================================
+  // 📢 LIBTL ADS INTEGRATION
+  // ============================================
+
+  // ✅ Function to show Rewarded Popup Ad (for Boost & Daily Bonus)
+  function showRewardedPopupAd(onSuccess, onError) {
+    if (typeof show_11396466 === 'function') {
+      showToast('📺 Loading ad...');
+      show_11396466('pop').then(() => {
+        // User watched ad till the end
+        if (onSuccess) onSuccess();
+      }).catch(e => {
+        console.log('Ad error:', e);
+        if (onError) onError();
+        else showToast('⚠️ Ad failed to load');
+      });
+    } else {
+      // Fallback if SDK not loaded
+      showToast('⚠️ Ad SDK not loaded, proceeding...');
+      if (onSuccess) onSuccess();
+    }
+  }
+
+  // ✅ Function to show Rewarded Interstitial Ad (for Auto Mining)
+  function showRewardedInterstitialAd(onSuccess, onError) {
+    if (typeof show_11396466 === 'function') {
+      showToast('📺 Loading ad...');
+      show_11396466().then(() => {
+        // User watched ad
+        if (onSuccess) onSuccess();
+      }).catch(e => {
+        console.log('Ad error:', e);
+        if (onError) onError();
+        else showToast('⚠️ Ad failed to load');
+      });
+    } else {
+      showToast('⚠️ Ad SDK not loaded, proceeding...');
+      if (onSuccess) onSuccess();
+    }
+  }
+
+  // ✅ Function to show In-App Interstitial (Auto Show)
+  function initInAppAds() {
+    if (typeof show_11396466 === 'function') {
+      try {
+        show_11396466({
+          type: 'inApp',
+          inAppSettings: {
+            frequency: 2,      // 2 ads
+            capping: 0.1,      // 0.1 hours = 6 minutes
+            interval: 30,      // 30 seconds between ads
+            timeout: 5,        // 5 second delay before first ad
+            everyPage: false   // Session saves between pages
+          }
+        });
+        console.log('✅ In-App Ads initialized');
+      } catch(e) {
+        console.log('In-App Ad init error:', e);
+      }
+    }
+  }
+
+  // ============================================
+  // 🎮 BOOST ACTIVATE WITH AD
+  // ============================================
+
+  function activateBoost() {
+    const u = state.userData;
+    if (!u) return;
+    u.boostActive = true;
+    u.boostTimeLeft = 60;
+    u.speedMultiplier = 5;
+    showToast('⚡ 5x Speed Boost Activated! (60s)');
+    updateUI();
+    if (boostInterval) clearInterval(boostInterval);
+    boostInterval = setInterval(() => {
+      u.boostTimeLeft--;
+      if (u.boostTimeLeft <= 0) {
+        u.boostActive = false;
+        u.speedMultiplier = 1;
+        clearInterval(boostInterval);
+        showToast('⚡ Boost expired.');
+        updateUI();
+      }
+      updateUI();
+    }, 1000);
+  }
+
+  boostActivateBtn.addEventListener('click', function() {
+    const u = state.userData;
+    if (!u) return;
+    if (u.boostActive && u.boostTimeLeft > 0) {
+      showToast('⏳ Boost already active');
+      return;
+    }
+    // ✅ Show Rewarded Popup Ad
+    showRewardedPopupAd(
+      () => {
+        // Success - user watched ad
+        activateBoost();
+      },
+      () => {
+        // Error or skipped
+        showToast('⚠️ Watch ad to activate boost');
+      }
+    );
+  });
+
+  // ============================================
+  // 🤖 AUTO MINING WITH AD
+  // ============================================
+
+  function startAutoMining() {
+    const u = state.userData;
+    if (!u) return;
+    u.autoMiningActive = true;
+    u.autoMiningTimeLeft = 3600;
+    showToast('🤖 Auto Mining started! (1 hour)');
+    updateUI();
+    if (autoMiningInterval) clearInterval(autoMiningInterval);
+    autoMiningInterval = setInterval(() => {
+      addPoints(2);
+      u.autoMiningTimeLeft -= 5;
+      if (u.autoMiningTimeLeft <= 0) {
+        u.autoMiningActive = false;
+        u.autoMiningTimeLeft = 0;
+        clearInterval(autoMiningInterval);
+        showToast('⏹️ Auto Mining finished.');
+        updateUI();
+      }
+      updateUI();
+    }, 5000);
+  }
+
+  autoMiningBtn.addEventListener('click', function() {
+    const u = state.userData;
+    if (!u) return;
+    if (u.coinBalance < 1) {
+      showToast('❌ Need 1 Coin to unlock.');
+      return;
+    }
+    if (u.autoMiningActive) {
+      showToast('⏳ Already running.');
+      return;
+    }
+    // ✅ Show Rewarded Interstitial Ad
+    showRewardedInterstitialAd(
+      () => {
+        // Success - user watched ad
+        startAutoMining();
+      },
+      () => {
+        // Error or skipped
+        showToast('⚠️ Watch ad to start auto mining');
+      }
+    );
+  });
+
+  // ============================================
+  // 🎁 DAILY BONUS WITH AD
+  // ============================================
+
+  dailyBonusBtn.addEventListener('click', function() {
+    const u = state.userData;
+    if (!u) return;
+    const today = new Date().toDateString();
+    if (u.lastLoginDate === today) {
+      showToast('✅ Daily reward already claimed!');
+      return;
+    }
+    // ✅ Show Rewarded Popup Ad for bonus
+    showRewardedPopupAd(
+      () => {
+        // Success - double bonus for watching ad
+        checkDailyReward();
+        // Extra bonus for watching ad
+        addPoints(50);
+        showToast('🎁 Daily bonus + extra 50 points!');
+      },
+      () => {
+        // Skip - normal reward
+        checkDailyReward();
+        showToast('🎁 Daily bonus claimed (normal)');
+      }
+    );
+  });
+
+  // ============================================
+  // 🔄 ORIGINAL FUNCTIONS (Unchanged)
+  // ============================================
+
+  // Auth logic
   let isLogin = true;
   function updateAuthUI() {
     if (isLogin) {
@@ -1075,8 +945,7 @@
       lastLogin: data.lastLoginDate || '',
       dailyStreak: data.dailyStreak || 0,
       whatsapp: data.whatsapp || '',
-      email: data.email || '',
-      telegramChatId: data.telegramChatId || 0
+      email: data.email || ''
     }).catch(err => console.warn('Firebase sync error:', err));
   }
 
@@ -1094,7 +963,7 @@
         const user = cred.user;
         let data = loadUserData(user.uid);
         if (!data) {
-          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, email: email, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '', telegramChatId: 0 };
+          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, email: email, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '' };
           saveUserData(user.uid, data);
         }
         state.currentUser = user;
@@ -1117,8 +986,7 @@
           withdrawRequests: [],
           referrals: 0,
           luckyLastUsed: '',
-          spinLastUsed: '',
-          telegramChatId: 0
+          spinLastUsed: ''
         };
         saveUserData(user.uid, data);
         state.currentUser = user;
@@ -1141,6 +1009,8 @@
     startIntervals();
     checkDailyReward();
     syncUserToFirebase(state.currentUser.uid, state.userData);
+    // ✅ Initialize In-App Ads
+    setTimeout(initInAppAds, 3000);
   }
 
   function applyUserState() {
@@ -1235,7 +1105,7 @@
     }
   }
 
-  // ===== LOGOUT =====
+  // ---- LOGOUT ----
   logoutBtn.addEventListener('click', function() {
     auth.signOut().then(() => {
       state.loggedIn = false;
@@ -1247,7 +1117,7 @@
     });
   });
 
-  // ===== ADMIN PANEL =====
+  // ---- ADMIN PANEL ----
   adminPanelTrigger.addEventListener('click', function() {
     if (!state.currentUser) { showToast('Please login first'); return; }
     adminPopup.classList.remove('hidden');
@@ -1317,8 +1187,7 @@
           coinBalance: user.coinBalance || 0,
           banned: user.banned || false,
           lastLogin: user.lastLogin || '',
-          dailyStreak: user.dailyStreak || 0,
-          telegramChatId: user.telegramChatId || 0
+          dailyStreak: user.dailyStreak || 0
         });
         totalCoins += total;
         totalPoints += (user.points || 0);
@@ -1341,7 +1210,7 @@
           <div class="admin-user-item">
             <div class="info">
               <div class="email">${user.username || 'User'} ${isBanned ? '🚫' : ''}</div>
-              <div class="detail">${user.email || 'No email'} • ${user.whatsapp || 'No WhatsApp'} • ${total.toFixed(2)} coins ${user.telegramChatId ? '🤖' : ''}</div>
+              <div class="detail">${user.email || 'No email'} • ${user.whatsapp || 'No WhatsApp'} • ${total.toFixed(2)} coins</div>
             </div>
             <button class="ban-btn-sm ${isBanned ? 'banned' : ''}" data-uid="${user.uid}" data-banned="${isBanned}">
               ${isBanned ? 'Unban' : 'Ban'}
@@ -1391,7 +1260,7 @@
     if (e.key === 'Enter') adminSendNotifBtn.click();
   });
 
-  // ===== LUCKY BOX =====
+  // ---- LUCKY BOX ----
   function openLuckyBox() {
     const u = state.userData;
     if (!u) return;
@@ -1431,7 +1300,7 @@
   luckyClose.addEventListener('click', () => luckyPopup.classList.add('hidden'));
   luckyBoxBtn.addEventListener('click', openLuckyBox);
 
-  // ===== SPIN WHEEL =====
+  // ---- SPIN WHEEL ----
   const spinSegments = [
     { label: '500', value: 500, color: '#ff6b6b' },
     { label: '200', value: 200, color: '#ffd93d' },
@@ -1492,7 +1361,7 @@
     setTimeout(() => { wheel.style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)'; }, 50);
   });
 
-  // ===== LEADERBOARD =====
+  // ---- LEADERBOARD ----
   function loadLeaderboard() {
     leaderboardList.innerHTML = '<div style="text-align:center; opacity:0.6; padding:20px;">Loading...</div>';
     db.ref('users').orderByChild('coins').limitToLast(10).once('value').then(snapshot => {
@@ -1530,7 +1399,7 @@
     loadLeaderboard();
   });
 
-  // ===== REFERRAL =====
+  // ---- REFERRAL ----
   referralClose.addEventListener('click', () => referralPopup.classList.add('hidden'));
   referralBtn.addEventListener('click', () => {
     const u = state.userData;
@@ -1550,7 +1419,7 @@
     });
   });
 
-  // ===== WITHDRAW =====
+  // ---- WITHDRAW ----
   withdrawBtn.addEventListener('click', () => { withdrawPage.classList.remove('hidden'); withdrawStatus.textContent = 'Pending'; });
   withdrawClose.addEventListener('click', () => withdrawPage.classList.add('hidden'));
   withdrawSubmit.addEventListener('click', function() {
@@ -1572,7 +1441,7 @@
     saveUserData(state.currentUser.uid, u);
   });
 
-  // ===== BUTTON EVENTS =====
+  // ---- OTHER EVENTS ----
   coinClickBtn.addEventListener('click', function(e) {
     e.preventDefault();
     this.style.boxShadow = '0 0 80px #0099ff, 0 0 160px #0099ff88';
@@ -1581,86 +1450,13 @@
     if (navigator.vibrate) navigator.vibrate(10);
   });
 
-  boostActivateBtn.addEventListener('click', function() {
-    const u = state.userData;
-    if (!u) return;
-    if (u.boostActive && u.boostTimeLeft > 0) { showToast('⏳ Boost active'); return; }
-
-    this.disabled = true;
-    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading ads...';
-
-    playAds(2, () => {
-      u.boostActive = true;
-      u.boostTimeLeft = 60;
-      u.speedMultiplier = 5;
-      showToast('⚡ 5x Boost 60s! (GramAds Platform ' + PLATFORM_ID + ')');
-      updateUI();
-
-      if (boostInterval) clearInterval(boostInterval);
-      boostInterval = setInterval(() => {
-        u.boostTimeLeft--;
-        if (u.boostTimeLeft <= 0) {
-          u.boostActive = false;
-          u.speedMultiplier = 1;
-          clearInterval(boostInterval);
-          showToast('⚡ Boost expired.');
-        }
-        updateUI();
-      }, 1000);
-
-      this.disabled = false;
-      this.innerHTML = '<i class="fas fa-play"></i> 2 ads';
-    });
-  });
-
-  autoMiningBtn.addEventListener('click', function() {
-    const u = state.userData;
-    if (!u) return;
-    if (u.coinBalance < 1) { showToast('❌ Need 1 Coin to unlock.'); return; }
-    if (u.autoMiningActive) { showToast('⏳ Already running.'); return; }
-
-    this.disabled = true;
-    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading ads...';
-
-    playAds(2, () => {
-      u.autoMiningActive = true;
-      u.autoMiningTimeLeft = 3600;
-      showToast('🤖 Auto Mining 1 hour! (GramAds Platform ' + PLATFORM_ID + ')');
-      updateUI();
-
-      if (autoMiningInterval) clearInterval(autoMiningInterval);
-      autoMiningInterval = setInterval(() => {
-        addPoints(2);
-        u.autoMiningTimeLeft -= 5;
-        if (u.autoMiningTimeLeft <= 0) {
-          u.autoMiningActive = false;
-          u.autoMiningTimeLeft = 0;
-          clearInterval(autoMiningInterval);
-          showToast('⏹️ Auto Mining finished.');
-        }
-        updateUI();
-      }, 5000);
-
-      this.disabled = false;
-      this.innerHTML = '<i class="fas fa-play"></i> start';
-    });
-  });
-
   document.querySelectorAll('.social-icon').forEach(el => {
     el.addEventListener('click', function() { showToast(`📱 ${this.dataset.social} - Coming Soon!`); });
   });
 
-  dailyBonusBtn.addEventListener('click', function() {
-    const u = state.userData;
-    if (!u) return;
-    const today = new Date().toDateString();
-    if (u.lastLoginDate === today) { showToast('✅ Daily reward already claimed!'); }
-    else { checkDailyReward(); }
-  });
-
   settingsBtn.addEventListener('click', function() { showToast('⚙️ Settings: Dark, Sound, Vibration'); });
 
-  // ===== AUTO-LOGIN =====
+  // Auto-login
   auth.onAuthStateChanged(user => {
     if (user) {
       const data = loadUserData(user.uid);
@@ -1674,21 +1470,8 @@
         startIntervals();
         checkDailyReward();
         syncUserToFirebase(user.uid, data);
-      }
-    }
-  });
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      const container = document.getElementById('adContainer');
-      if (container.classList.contains('active')) {
-        container.classList.remove('active');
-        if (adTimerInterval) {
-          clearInterval(adTimerInterval);
-          adTimerInterval = null;
-        }
-        isAdPlaying = false;
-        showToast('⏹️ Ad skipped');
+        // ✅ Initialize In-App Ads
+        setTimeout(initInAppAds, 3000);
       }
     }
   });
