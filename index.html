@@ -10,8 +10,70 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
   
-  <!-- ✅ LibTL Ads SDK -->
-  <script src='//libtl.com/sdk.js' data-zone='11396466' data-sdk='show_11396466'></script>
+  <!-- ✅ LibTL Ads SDK - with fallback -->
+  <script>
+    // Check if running in Telegram Mini App
+    const isTelegram = window.Telegram && window.Telegram.WebApp;
+    
+    // Load LibTL SDK with error handling
+    function loadLibTLSDK() {
+      return new Promise((resolve, reject) => {
+        if (typeof show_11396466 !== 'undefined') {
+          resolve();
+          return;
+        }
+        
+        const script = document.createElement('script');
+        script.src = '//libtl.com/sdk.js';
+        script.dataset.zone = '11396466';
+        script.dataset.sdk = 'show_11396466';
+        script.async = true;
+        
+        script.onload = () => {
+          console.log('✅ LibTL SDK loaded');
+          resolve();
+        };
+        
+        script.onerror = () => {
+          console.warn('⚠️ LibTL SDK failed to load');
+          reject(new Error('SDK load failed'));
+        };
+        
+        document.head.appendChild(script);
+        
+        // Timeout fallback
+        setTimeout(() => {
+          if (typeof show_11396466 === 'undefined') {
+            reject(new Error('SDK load timeout'));
+          }
+        }, 5000);
+      });
+    }
+    
+    // Initialize SDK with retry
+    async function initSDK() {
+      try {
+        await loadLibTLSDK();
+        return true;
+      } catch(e) {
+        console.warn('SDK init failed:', e);
+        return false;
+      }
+    }
+    
+    // Store SDK status
+    let sdkLoaded = false;
+    initSDK().then(result => {
+      sdkLoaded = result;
+      if (result && !isTelegram) {
+        initInAppAds();
+      } else if (isTelegram) {
+        console.log('📱 Running in Telegram Mini App - using fallback ads');
+        // Setup Telegram Mini App specific features
+        setupTelegramMiniApp();
+      }
+    });
+  </script>
   
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -446,6 +508,16 @@
     }
     .admin-header-row h3 { font-size: 18px; font-weight: 700; }
     .admin-header-row h3 i { color: #00c6ff; margin-right: 8px; }
+
+    .telegram-badge {
+      display: inline-block;
+      background: #0088cc33;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: #0088cc;
+      margin-left: 8px;
+    }
   </style>
 </head>
 <body>
@@ -454,7 +526,7 @@
 
   <!-- AUTH CARD -->
   <div id="authContainer" class="auth-card">
-    <h2><i class="fas fa-water"></i> Welcome Water Flow Coin</h2>
+    <h2><i class="fas fa-water"></i> Water Flow Coin</h2>
     <div class="subtitle" id="authSub">Login or Register to start earning</div>
     <input class="auth-input" id="authEmail" placeholder="Email address" type="email">
     <input class="auth-input" id="authPassword" placeholder="Password" type="password">
@@ -472,6 +544,7 @@
         <div class="user-text">
           <span class="name" id="usernameDisplay">User</span>
           <span class="id" id="userIdDisplay">ID: --</span>
+          <span class="telegram-badge" id="telegramBadge" style="display:none;"><i class="fab fa-telegram"></i> Mini App</span>
         </div>
       </div>
       <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
@@ -621,7 +694,127 @@
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-  // Firebase Config
+  // ============================================
+  // TELEGRAM MINI APP SETUP
+  // ============================================
+  
+  function setupTelegramMiniApp() {
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        const tg = window.Telegram.WebApp;
+        // Show Telegram badge
+        const badge = document.getElementById('telegramBadge');
+        if (badge) badge.style.display = 'inline-block';
+        
+        // Expand to full height
+        tg.expand();
+        
+        // Ready
+        tg.ready();
+        
+        console.log('✅ Telegram Mini App initialized');
+        
+        // Add Telegram specific behavior
+        document.querySelectorAll('.coin-btn, .action-btn, .grid-card').forEach(el => {
+          el.addEventListener('click', () => {
+            tg.HapticFeedback.impactOccurred('light');
+          });
+        });
+      }
+    } catch(e) {
+      console.log('Telegram Mini App setup error:', e);
+    }
+  }
+
+  // ============================================
+  // ADS HELPER FUNCTIONS (with fallback)
+  // ============================================
+  
+  let sdkReady = false;
+  
+  // Check if SDK is available
+  function isSDKAvailable() {
+    return typeof show_11396466 === 'function';
+  }
+  
+  // Show ad with fallback
+  function showAd(type = 'pop', onSuccess, onError) {
+    // If running in Telegram, use a simpler ad flow or skip
+    const isTelegram = window.Telegram && window.Telegram.WebApp;
+    
+    if (isTelegram) {
+      // In Telegram, show a simulated ad or just proceed
+      showToast('📱 Running in Telegram - proceeding...');
+      if (onSuccess) setTimeout(onSuccess, 500);
+      return;
+    }
+    
+    if (isSDKAvailable()) {
+      try {
+        if (type === 'pop') {
+          show_11396466('pop').then(() => {
+            if (onSuccess) onSuccess();
+          }).catch(e => {
+            console.log('Ad error:', e);
+            if (onError) onError();
+            else showToast('⚠️ Ad failed to load');
+          });
+        } else {
+          show_11396466().then(() => {
+            if (onSuccess) onSuccess();
+          }).catch(e => {
+            console.log('Ad error:', e);
+            if (onError) onError();
+            else showToast('⚠️ Ad failed to load');
+          });
+        }
+      } catch(e) {
+        console.log('Ad error:', e);
+        if (onError) onError();
+        else showToast('⚠️ Ad error');
+      }
+    } else {
+      // SDK not loaded - fallback
+      showToast('⚠️ Ads not available, proceeding...');
+      if (onSuccess) setTimeout(onSuccess, 300);
+    }
+  }
+  
+  // Function to show Rewarded Popup Ad
+  function showRewardedPopupAd(onSuccess, onError) {
+    showAd('pop', onSuccess, onError);
+  }
+  
+  // Function to show Rewarded Interstitial Ad
+  function showRewardedInterstitialAd(onSuccess, onError) {
+    showAd('interstitial', onSuccess, onError);
+  }
+  
+  // Function to initialize In-App Ads
+  function initInAppAds() {
+    if (isSDKAvailable()) {
+      try {
+        show_11396466({
+          type: 'inApp',
+          inAppSettings: {
+            frequency: 2,
+            capping: 0.1,
+            interval: 30,
+            timeout: 5,
+            everyPage: false
+          }
+        });
+        console.log('✅ In-App Ads initialized');
+      } catch(e) {
+        console.log('In-App Ad init error:', e);
+      }
+    }
+  }
+
+  // ============================================
+  // FIREBASE CONFIG
+  // ============================================
+  
   const firebaseConfig = {
     apiKey: "AIzaSyB5H0uxL9FHa7l5wj62pL7bd5QA0Zs9XGc",
     authDomain: "zemo-coin.firebaseapp.com",
@@ -662,7 +855,7 @@
     setTimeout(() => { if(t.parentNode) t.remove(); }, dur);
   }
 
-  // DOM refs
+  // DOM refs (same as before)
   const authContainer = document.getElementById('authContainer');
   const mainApp = document.getElementById('mainApp');
   const authEmail = document.getElementById('authEmail');
@@ -696,7 +889,7 @@
   const adminPanelTrigger = document.getElementById('adminPanelTrigger');
   const logoutBtn = document.getElementById('logoutBtn');
 
-  // Admin popup
+  // Admin popup refs
   const adminPopup = document.getElementById('adminPopup');
   const adminClose = document.getElementById('adminClose');
   const adminPinSection = document.getElementById('adminPinSection');
@@ -713,7 +906,7 @@
   const adminNotifInput = document.getElementById('adminNotifInput');
   const adminSendNotifBtn = document.getElementById('adminSendNotifBtn');
 
-  // Popups
+  // Popup refs
   const luckyPopup = document.getElementById('luckyPopup');
   const luckyClose = document.getElementById('luckyClose');
   const luckyGrid = document.getElementById('luckyGrid');
@@ -730,7 +923,6 @@
   const referralClose = document.getElementById('referralClose');
   const referralLinkInput = document.getElementById('referralLinkInput');
   const copyReferralBtn = document.getElementById('copyReferralBtn');
-
   const withdrawPage = document.getElementById('withdrawPage');
   const withdrawClose = document.getElementById('withdrawClose');
   const withdrawUsername = document.getElementById('withdrawUsername');
@@ -740,197 +932,9 @@
   const withdrawStatus = document.getElementById('withdrawStatus');
 
   // ============================================
-  // 📢 LIBTL ADS INTEGRATION
+  // AUTH LOGIC
   // ============================================
-
-  // ✅ Function to show Rewarded Popup Ad (for Boost & Daily Bonus)
-  function showRewardedPopupAd(onSuccess, onError) {
-    if (typeof show_11396466 === 'function') {
-      showToast('📺 Loading ad...');
-      show_11396466('pop').then(() => {
-        // User watched ad till the end
-        if (onSuccess) onSuccess();
-      }).catch(e => {
-        console.log('Ad error:', e);
-        if (onError) onError();
-        else showToast('⚠️ Ad failed to load');
-      });
-    } else {
-      // Fallback if SDK not loaded
-      showToast('⚠️ Ad SDK not loaded, proceeding...');
-      if (onSuccess) onSuccess();
-    }
-  }
-
-  // ✅ Function to show Rewarded Interstitial Ad (for Auto Mining)
-  function showRewardedInterstitialAd(onSuccess, onError) {
-    if (typeof show_11396466 === 'function') {
-      showToast('📺 Loading ad...');
-      show_11396466().then(() => {
-        // User watched ad
-        if (onSuccess) onSuccess();
-      }).catch(e => {
-        console.log('Ad error:', e);
-        if (onError) onError();
-        else showToast('⚠️ Ad failed to load');
-      });
-    } else {
-      showToast('⚠️ Ad SDK not loaded, proceeding...');
-      if (onSuccess) onSuccess();
-    }
-  }
-
-  // ✅ Function to show In-App Interstitial (Auto Show)
-  function initInAppAds() {
-    if (typeof show_11396466 === 'function') {
-      try {
-        show_11396466({
-          type: 'inApp',
-          inAppSettings: {
-            frequency: 2,      // 2 ads
-            capping: 0.1,      // 0.1 hours = 6 minutes
-            interval: 30,      // 30 seconds between ads
-            timeout: 5,        // 5 second delay before first ad
-            everyPage: false   // Session saves between pages
-          }
-        });
-        console.log('✅ In-App Ads initialized');
-      } catch(e) {
-        console.log('In-App Ad init error:', e);
-      }
-    }
-  }
-
-  // ============================================
-  // 🎮 BOOST ACTIVATE WITH AD
-  // ============================================
-
-  function activateBoost() {
-    const u = state.userData;
-    if (!u) return;
-    u.boostActive = true;
-    u.boostTimeLeft = 60;
-    u.speedMultiplier = 5;
-    showToast('⚡ 5x Speed Boost Activated! (60s)');
-    updateUI();
-    if (boostInterval) clearInterval(boostInterval);
-    boostInterval = setInterval(() => {
-      u.boostTimeLeft--;
-      if (u.boostTimeLeft <= 0) {
-        u.boostActive = false;
-        u.speedMultiplier = 1;
-        clearInterval(boostInterval);
-        showToast('⚡ Boost expired.');
-        updateUI();
-      }
-      updateUI();
-    }, 1000);
-  }
-
-  boostActivateBtn.addEventListener('click', function() {
-    const u = state.userData;
-    if (!u) return;
-    if (u.boostActive && u.boostTimeLeft > 0) {
-      showToast('⏳ Boost already active');
-      return;
-    }
-    // ✅ Show Rewarded Popup Ad
-    showRewardedPopupAd(
-      () => {
-        // Success - user watched ad
-        activateBoost();
-      },
-      () => {
-        // Error or skipped
-        showToast('⚠️ Watch ad to activate boost');
-      }
-    );
-  });
-
-  // ============================================
-  // 🤖 AUTO MINING WITH AD
-  // ============================================
-
-  function startAutoMining() {
-    const u = state.userData;
-    if (!u) return;
-    u.autoMiningActive = true;
-    u.autoMiningTimeLeft = 3600;
-    showToast('🤖 Auto Mining started! (1 hour)');
-    updateUI();
-    if (autoMiningInterval) clearInterval(autoMiningInterval);
-    autoMiningInterval = setInterval(() => {
-      addPoints(2);
-      u.autoMiningTimeLeft -= 5;
-      if (u.autoMiningTimeLeft <= 0) {
-        u.autoMiningActive = false;
-        u.autoMiningTimeLeft = 0;
-        clearInterval(autoMiningInterval);
-        showToast('⏹️ Auto Mining finished.');
-        updateUI();
-      }
-      updateUI();
-    }, 5000);
-  }
-
-  autoMiningBtn.addEventListener('click', function() {
-    const u = state.userData;
-    if (!u) return;
-    if (u.coinBalance < 1) {
-      showToast('❌ Need 1 Coin to unlock.');
-      return;
-    }
-    if (u.autoMiningActive) {
-      showToast('⏳ Already running.');
-      return;
-    }
-    // ✅ Show Rewarded Interstitial Ad
-    showRewardedInterstitialAd(
-      () => {
-        // Success - user watched ad
-        startAutoMining();
-      },
-      () => {
-        // Error or skipped
-        showToast('⚠️ Watch ad to start auto mining');
-      }
-    );
-  });
-
-  // ============================================
-  // 🎁 DAILY BONUS WITH AD
-  // ============================================
-
-  dailyBonusBtn.addEventListener('click', function() {
-    const u = state.userData;
-    if (!u) return;
-    const today = new Date().toDateString();
-    if (u.lastLoginDate === today) {
-      showToast('✅ Daily reward already claimed!');
-      return;
-    }
-    // ✅ Show Rewarded Popup Ad for bonus
-    showRewardedPopupAd(
-      () => {
-        // Success - double bonus for watching ad
-        checkDailyReward();
-        // Extra bonus for watching ad
-        addPoints(50);
-        showToast('🎁 Daily bonus + extra 50 points!');
-      },
-      () => {
-        // Skip - normal reward
-        checkDailyReward();
-        showToast('🎁 Daily bonus claimed (normal)');
-      }
-    );
-  });
-
-  // ============================================
-  // 🔄 ORIGINAL FUNCTIONS (Unchanged)
-  // ============================================
-
-  // Auth logic
+  
   let isLogin = true;
   function updateAuthUI() {
     if (isLogin) {
@@ -1024,7 +1028,7 @@
     startIntervals();
     checkDailyReward();
     syncUserToFirebase(state.currentUser.uid, state.userData);
-    // ✅ Initialize In-App Ads
+    // Initialize In-App Ads after delay
     setTimeout(initInAppAds, 3000);
   }
 
@@ -1120,7 +1124,130 @@
     }
   }
 
-  // ---- LOGOUT ----
+  // ============================================
+  // BOOST ACTIVATE WITH AD
+  // ============================================
+
+  function activateBoost() {
+    const u = state.userData;
+    if (!u) return;
+    u.boostActive = true;
+    u.boostTimeLeft = 60;
+    u.speedMultiplier = 5;
+    showToast('⚡ 5x Speed Boost Activated! (60s)');
+    updateUI();
+    if (boostInterval) clearInterval(boostInterval);
+    boostInterval = setInterval(() => {
+      u.boostTimeLeft--;
+      if (u.boostTimeLeft <= 0) {
+        u.boostActive = false;
+        u.speedMultiplier = 1;
+        clearInterval(boostInterval);
+        showToast('⚡ Boost expired.');
+        updateUI();
+      }
+      updateUI();
+    }, 1000);
+  }
+
+  boostActivateBtn.addEventListener('click', function() {
+    const u = state.userData;
+    if (!u) return;
+    if (u.boostActive && u.boostTimeLeft > 0) {
+      showToast('⏳ Boost already active');
+      return;
+    }
+    // Show ad with fallback
+    showRewardedPopupAd(
+      () => { activateBoost(); },
+      () => { 
+        showToast('⚠️ Watch ad to activate boost');
+        // Fallback: allow boost without ad (for testing)
+        if (window.Telegram && window.Telegram.WebApp) {
+          activateBoost();
+        }
+      }
+    );
+  });
+
+  // ============================================
+  // AUTO MINING WITH AD
+  // ============================================
+
+  function startAutoMining() {
+    const u = state.userData;
+    if (!u) return;
+    u.autoMiningActive = true;
+    u.autoMiningTimeLeft = 3600;
+    showToast('🤖 Auto Mining started! (1 hour)');
+    updateUI();
+    if (autoMiningInterval) clearInterval(autoMiningInterval);
+    autoMiningInterval = setInterval(() => {
+      addPoints(2);
+      u.autoMiningTimeLeft -= 5;
+      if (u.autoMiningTimeLeft <= 0) {
+        u.autoMiningActive = false;
+        u.autoMiningTimeLeft = 0;
+        clearInterval(autoMiningInterval);
+        showToast('⏹️ Auto Mining finished.');
+        updateUI();
+      }
+      updateUI();
+    }, 5000);
+  }
+
+  autoMiningBtn.addEventListener('click', function() {
+    const u = state.userData;
+    if (!u) return;
+    if (u.coinBalance < 1) {
+      showToast('❌ Need 1 Coin to unlock.');
+      return;
+    }
+    if (u.autoMiningActive) {
+      showToast('⏳ Already running.');
+      return;
+    }
+    showRewardedInterstitialAd(
+      () => { startAutoMining(); },
+      () => {
+        showToast('⚠️ Watch ad to start auto mining');
+        // Fallback
+        if (window.Telegram && window.Telegram.WebApp) {
+          startAutoMining();
+        }
+      }
+    );
+  });
+
+  // ============================================
+  // DAILY BONUS WITH AD
+  // ============================================
+
+  dailyBonusBtn.addEventListener('click', function() {
+    const u = state.userData;
+    if (!u) return;
+    const today = new Date().toDateString();
+    if (u.lastLoginDate === today) {
+      showToast('✅ Daily reward already claimed!');
+      return;
+    }
+    showRewardedPopupAd(
+      () => {
+        checkDailyReward();
+        addPoints(50);
+        showToast('🎁 Daily bonus + extra 50 points!');
+      },
+      () => {
+        checkDailyReward();
+        showToast('🎁 Daily bonus claimed (normal)');
+      }
+    );
+  });
+
+  // ============================================
+  // LOGOUT
+  // ============================================
+
   logoutBtn.addEventListener('click', function() {
     auth.signOut().then(() => {
       state.loggedIn = false;
@@ -1132,7 +1259,10 @@
     });
   });
 
-  // ---- ADMIN PANEL ----
+  // ============================================
+  // ADMIN PANEL
+  // ============================================
+
   adminPanelTrigger.addEventListener('click', function() {
     if (!state.currentUser) { showToast('Please login first'); return; }
     adminPopup.classList.remove('hidden');
@@ -1275,7 +1405,10 @@
     if (e.key === 'Enter') adminSendNotifBtn.click();
   });
 
-  // ---- LUCKY BOX ----
+  // ============================================
+  // LUCKY BOX
+  // ============================================
+
   function openLuckyBox() {
     const u = state.userData;
     if (!u) return;
@@ -1315,7 +1448,10 @@
   luckyClose.addEventListener('click', () => luckyPopup.classList.add('hidden'));
   luckyBoxBtn.addEventListener('click', openLuckyBox);
 
-  // ---- SPIN WHEEL ----
+  // ============================================
+  // SPIN WHEEL
+  // ============================================
+
   const spinSegments = [
     { label: '500', value: 500, color: '#ff6b6b' },
     { label: '200', value: 200, color: '#ffd93d' },
@@ -1376,7 +1512,10 @@
     setTimeout(() => { wheel.style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)'; }, 50);
   });
 
-  // ---- LEADERBOARD ----
+  // ============================================
+  // LEADERBOARD
+  // ============================================
+
   function loadLeaderboard() {
     leaderboardList.innerHTML = '<div style="text-align:center; opacity:0.6; padding:20px;">Loading...</div>';
     db.ref('users').orderByChild('coins').limitToLast(10).once('value').then(snapshot => {
@@ -1414,7 +1553,10 @@
     loadLeaderboard();
   });
 
-  // ---- REFERRAL ----
+  // ============================================
+  // REFERRAL
+  // ============================================
+
   referralClose.addEventListener('click', () => referralPopup.classList.add('hidden'));
   referralBtn.addEventListener('click', () => {
     const u = state.userData;
@@ -1434,7 +1576,10 @@
     });
   });
 
-  // ---- WITHDRAW ----
+  // ============================================
+  // WITHDRAW
+  // ============================================
+
   withdrawBtn.addEventListener('click', () => { withdrawPage.classList.remove('hidden'); withdrawStatus.textContent = 'Pending'; });
   withdrawClose.addEventListener('click', () => withdrawPage.classList.add('hidden'));
   withdrawSubmit.addEventListener('click', function() {
@@ -1456,7 +1601,10 @@
     saveUserData(state.currentUser.uid, u);
   });
 
-  // ---- OTHER EVENTS ----
+  // ============================================
+  // OTHER EVENTS
+  // ============================================
+
   coinClickBtn.addEventListener('click', function(e) {
     e.preventDefault();
     this.style.boxShadow = '0 0 80px #0099ff, 0 0 160px #0099ff88';
@@ -1471,7 +1619,10 @@
 
   settingsBtn.addEventListener('click', function() { showToast('⚙️ Settings: Dark, Sound, Vibration'); });
 
-  // Auto-login
+  // ============================================
+  // AUTO-LOGIN
+  // ============================================
+
   auth.onAuthStateChanged(user => {
     if (user) {
       const data = loadUserData(user.uid);
@@ -1485,7 +1636,10 @@
         startIntervals();
         checkDailyReward();
         syncUserToFirebase(user.uid, data);
-        // ✅ Initialize In-App Ads
+        // Setup Telegram Mini App if available
+        if (window.Telegram && window.Telegram.WebApp) {
+          setupTelegramMiniApp();
+        }
         setTimeout(initInAppAds, 3000);
       }
     }
