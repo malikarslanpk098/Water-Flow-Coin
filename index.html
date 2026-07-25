@@ -8,6 +8,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -84,7 +85,6 @@
     }
     @keyframes slideDown { 0% { opacity:0; transform:translateY(-30px); } 100% { opacity:1; transform:translateY(0); } }
 
-    /* Auth Card */
     .auth-card {
       background: rgba(0,40,70,0.3);
       backdrop-filter: blur(8px);
@@ -130,7 +130,6 @@
     .auth-switch span { color: #00c6ff; font-weight: 600; cursor: pointer; }
     .auth-error { color: #ff6b6b; font-size: 14px; margin-top: 8px; text-align: center; min-height: 20px; }
 
-    /* Main UI */
     .user-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; position: relative; z-index: 2; }
     .user-info { display: flex; align-items: center; gap: 12px; }
     .avatar { width: 48px; height: 48px; border-radius: 30px; background: linear-gradient(135deg, #0099ff, #00c6ff); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: #0b1a2b; box-shadow: 0 0 16px rgba(0,150,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
@@ -184,7 +183,6 @@
     .dev-note { text-align: center; font-size: 11px; opacity: 0.3; margin-top: 12px; position: relative; z-index: 2; }
     .dev-note span { cursor: pointer; }
 
-    /* Overlay / Popup */
     .page-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
@@ -207,7 +205,6 @@
     }
     .page-card .close-btn:active { opacity: 1; }
 
-    /* Lucky Box */
     .lucky-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -229,7 +226,6 @@
     .lucky-box:active { transform: scale(0.92); background: #1a4a6a; }
     .lucky-box i { font-size: 32px; display: block; margin-bottom: 8px; color: #ffd966; }
 
-    /* Spin Wheel */
     .wheel-container {
       position: relative;
       width: 280px;
@@ -290,7 +286,6 @@
     .spin-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .spin-result { text-align: center; margin-top: 12px; font-size: 18px; font-weight: 700; color: #ffd93d; min-height: 30px; }
 
-    /* Leaderboard */
     .leaderboard-item {
       display: flex;
       justify-content: space-between;
@@ -302,7 +297,6 @@
     .leaderboard-item .name { flex: 1; margin-left: 10px; }
     .leaderboard-item .coins { color: #00c6ff; font-weight: 600; }
 
-    /* Withdraw */
     .withdraw-status { margin-top: 12px; font-size: 14px; opacity: 0.7; }
     .page-card input { width: 100%; padding: 14px 18px; border-radius: 60px; border: 1px solid rgba(0,198,255,0.2); background: rgba(0,20,40,0.5); color: white; font-size: 15px; margin-bottom: 14px; outline: none; }
     .page-card input:focus { border-color: #0099ff; }
@@ -340,7 +334,6 @@
     }
     .referral-link-box button:active { transform: scale(0.95); }
 
-    /* Admin Panel inside popup */
     .admin-stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -434,6 +427,65 @@
     }
     .admin-header-row h3 { font-size: 18px; font-weight: 700; }
     .admin-header-row h3 i { color: #00c6ff; margin-right: 8px; }
+
+    /* Ad Container */
+    .ad-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      background: rgba(0,0,0,0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .ad-container.active {
+      display: flex;
+    }
+    .ad-container .ad-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      font-size: 24px;
+      padding: 10px 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .ad-container .ad-close-btn:active { transform: scale(0.9); }
+    .ad-container .ad-label {
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+    #adFrame {
+      width: 90%;
+      max-width: 400px;
+      height: 500px;
+      border: none;
+      border-radius: 16px;
+      background: #1a1a2e;
+    }
+    .ad-progress {
+      color: #fff;
+      margin-top: 15px;
+      font-size: 14px;
+      opacity: 0.6;
+    }
+    /* Telegram ad status */
+    .telegram-ad-status {
+      color: #ffd93d;
+      font-size: 14px;
+      margin-top: 10px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -510,6 +562,15 @@
   </div>
 </div>
 
+<!-- AD CONTAINER -->
+<div class="ad-container" id="adContainer">
+  <button class="ad-close-btn" id="adCloseBtn">✕</button>
+  <div class="ad-label">📺 Watching ad for reward...</div>
+  <iframe id="adFrame" src="about:blank"></iframe>
+  <div class="ad-progress" id="adProgress">Loading ad...</div>
+  <div class="telegram-ad-status" id="telegramAdStatus"></div>
+</div>
+
 <!-- LUCKY BOX POPUP -->
 <div id="luckyPopup" class="page-overlay hidden">
   <div class="page-card">
@@ -581,14 +642,12 @@
     <span class="close-btn" id="adminClose"><i class="fas fa-times"></i></span>
     <h2><i class="fas fa-shield-alt"></i> Admin Panel</h2>
     <div id="adminContent">
-      <!-- PIN Prompt -->
       <div id="adminPinSection">
         <p style="opacity:0.7; margin:12px 0;">Enter PIN to access admin panel</p>
         <input class="auth-input" id="adminPinInput" type="password" placeholder="Enter PIN" maxlength="7" style="text-align:center;letter-spacing:6px;">
         <button class="auth-btn" id="adminPinBtn">Unlock</button>
         <div id="adminPinError" style="color:#ff6b6b;font-size:14px;margin-top:8px;text-align:center;min-height:20px;"></div>
       </div>
-      <!-- Admin Dashboard (hidden until PIN correct) -->
       <div id="adminDashboard" class="hidden">
         <div class="admin-stats-grid">
           <div class="admin-stat-card"><div class="num" id="adminTotalUsers">0</div><div class="lbl">Total Users</div></div>
@@ -635,13 +694,14 @@
   let adminUnlocked = false;
   let adminUsersRef = null;
 
-  function loadUserData(uid) {
-    try { const d = LS.getItem('wf_user_' + uid); if (d) return JSON.parse(d); } catch(e) {}
-    return null;
-  }
-  function saveUserData(uid, data) {
-    LS.setItem('wf_user_' + uid, JSON.stringify(data));
-  }
+  // ===================== GRAMADS INTEGRATION =====================
+  // YOUR GRAMADS API KEY/TOKEN
+  const GRAMADS_API_KEY = "16a3748ac0454b59b72f4067bd474445";
+  const GRAMADS_API_URL = "https://api.gramads.net/ad/SendPost";
+  const GRAMADS_PLATFORM_ID = "37160";
+
+  // Ad state
+  let isAdPlaying = false;
 
   function showToast(msg, dur=2800) {
     const c = document.getElementById('toastContainer');
@@ -650,6 +710,134 @@
     t.textContent = msg;
     c.appendChild(t);
     setTimeout(() => { if(t.parentNode) t.remove(); }, dur);
+  }
+
+  // ---- GRAMADS API CALL ----
+  async function showGramAd(chatId) {
+    try {
+      const response = await fetch(GRAMADS_API_URL, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${GRAMADS_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          SendToChatId: chatId || 0,
+          PlatformId: GRAMADS_PLATFORM_ID
+        })
+      });
+
+      const data = await response.json();
+      console.log('GramAds Response:', data);
+      return data;
+    } catch (error) {
+      console.error('GramAds API Error:', error);
+      return null;
+    }
+  }
+
+  // ---- PLAY AD WITH GRAMADS API ----
+  function playAd(callback) {
+    const container = document.getElementById('adContainer');
+    const frame = document.getElementById('adFrame');
+    const progress = document.getElementById('adProgress');
+    const statusText = document.getElementById('telegramAdStatus');
+    const closeBtn = document.getElementById('adCloseBtn');
+
+    // Show ad container
+    container.classList.add('active');
+    progress.textContent = `📺 Loading ad (Platform ${GRAMADS_PLATFORM_ID})...`;
+    statusText.textContent = '⏳ Connecting to GramAds...';
+
+    // Show a demo ad in iframe while API processes
+    frame.src = 'https://www.google.com';
+    let adDuration = 5000;
+
+    // Call GramAds API
+    showGramAd().then(result => {
+      if (result && result.success) {
+        statusText.textContent = `✅ Ad sent to Telegram! (View in Telegram bot)`;
+        showToast('📨 Ad sent to Telegram! Check your Telegram bot.');
+      } else {
+        statusText.textContent = `⚠️ GramAds API responded but no ad available. Showing demo.`;
+        console.warn('GramAds API response:', result);
+      }
+    }).catch(err => {
+      statusText.textContent = `⚠️ Error: ${err.message}. Showing demo ad.`;
+      console.error('GramAds API error:', err);
+    });
+
+    let startTime = Date.now();
+
+    const closeHandler = function() {
+      container.classList.remove('active');
+      frame.src = 'about:blank';
+      statusText.textContent = '';
+      closeBtn.removeEventListener('click', closeHandler);
+      if (callback) callback();
+    };
+
+    closeBtn.addEventListener('click', closeHandler);
+
+    // Update progress
+    const progressInterval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, Math.ceil((adDuration - elapsed) / 1000));
+      progress.textContent = `📺 Ad playing - ${remaining}s remaining (Platform ${GRAMADS_PLATFORM_ID})`;
+      if (remaining <= 0) {
+        clearInterval(progressInterval);
+      }
+    }, 500);
+
+    // Auto complete
+    setTimeout(() => {
+      clearInterval(progressInterval);
+      if (container.classList.contains('active')) {
+        container.classList.remove('active');
+        frame.src = 'about:blank';
+        statusText.textContent = '';
+        closeBtn.removeEventListener('click', closeHandler);
+        if (callback) callback();
+      }
+    }, adDuration);
+  }
+
+  // ---- PLAY MULTIPLE ADS ----
+  function playAds(count, callback) {
+    if (count <= 0) {
+      if (callback) callback();
+      return;
+    }
+
+    let completed = 0;
+    const progress = document.getElementById('adProgress');
+
+    function playNext() {
+      if (completed >= count) {
+        if (callback) callback();
+        return;
+      }
+
+      const adIndex = completed + 1;
+      progress.textContent = `📺 Ad ${adIndex}/${count} (Platform ${GRAMADS_PLATFORM_ID})`;
+
+      playAd(() => {
+        completed++;
+        playNext();
+      });
+    }
+
+    playNext();
+  }
+
+  // ================================================================
+
+  function loadUserData(uid) {
+    try { const d = LS.getItem('wf_user_' + uid); if (d) return JSON.parse(d); } catch(e) {}
+    return null;
+  }
+  function saveUserData(uid, data) {
+    LS.setItem('wf_user_' + uid, JSON.stringify(data));
   }
 
   // DOM refs
@@ -749,7 +937,7 @@
   }
   updateAuthUI();
 
-  // Save user data to Firebase Realtime Database for leaderboard
+  // Save user data to Firebase Realtime Database
   function syncUserToFirebase(uid, data) {
     const totalCoins = data.coinBalance + (data.points / 100000);
     db.ref('users/' + uid).set({
@@ -1264,48 +1452,74 @@
     if (navigator.vibrate) navigator.vibrate(10);
   });
 
+  // ---- BOOST WITH GRAMADS ADS ----
   boostActivateBtn.addEventListener('click', function() {
     const u = state.userData;
     if (!u) return;
     if (u.boostActive && u.boostTimeLeft > 0) { showToast('⏳ Boost active'); return; }
-    showToast('📺 Watching ads...');
-    setTimeout(() => {
-      showToast('📺 Second ad...');
-      setTimeout(() => {
-        u.boostActive = true; u.boostTimeLeft = 60; u.speedMultiplier = 5;
-        showToast('⚡ 5x Boost 60s');
+
+    this.disabled = true;
+    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading ads...';
+
+    // Play 2 ads using GramAds API
+    playAds(2, () => {
+      // Both ads completed - activate boost
+      u.boostActive = true;
+      u.boostTimeLeft = 60;
+      u.speedMultiplier = 5;
+      showToast('⚡ 5x Boost 60s! (GramAds Platform ' + GRAMADS_PLATFORM_ID + ')');
+      updateUI();
+
+      if (boostInterval) clearInterval(boostInterval);
+      boostInterval = setInterval(() => {
+        u.boostTimeLeft--;
+        if (u.boostTimeLeft <= 0) {
+          u.boostActive = false;
+          u.speedMultiplier = 1;
+          clearInterval(boostInterval);
+          showToast('⚡ Boost expired.');
+        }
         updateUI();
-        if (boostInterval) clearInterval(boostInterval);
-        boostInterval = setInterval(() => {
-          u.boostTimeLeft--;
-          if (u.boostTimeLeft <= 0) { u.boostActive=false; u.speedMultiplier=1; clearInterval(boostInterval); showToast('⚡ Boost expired.'); }
-          updateUI();
-        }, 1000);
-      }, 1200);
-    }, 1200);
+      }, 1000);
+
+      this.disabled = false;
+      this.innerHTML = '<i class="fas fa-play"></i> 2 ads';
+    });
   });
 
+  // ---- AUTO MINING WITH GRAMADS ADS ----
   autoMiningBtn.addEventListener('click', function() {
     const u = state.userData;
     if (!u) return;
     if (u.coinBalance < 1) { showToast('❌ Need 1 Coin to unlock.'); return; }
     if (u.autoMiningActive) { showToast('⏳ Already running.'); return; }
-    showToast('📺 Watching ads...');
-    setTimeout(() => {
-      showToast('📺 Second ad...');
-      setTimeout(() => {
-        u.autoMiningActive = true; u.autoMiningTimeLeft = 3600;
-        showToast('🤖 Auto Mining 1 hour');
+
+    this.disabled = true;
+    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading ads...';
+
+    // Play 2 ads using GramAds API
+    playAds(2, () => {
+      u.autoMiningActive = true;
+      u.autoMiningTimeLeft = 3600;
+      showToast('🤖 Auto Mining 1 hour! (GramAds Platform ' + GRAMADS_PLATFORM_ID + ')');
+      updateUI();
+
+      if (autoMiningInterval) clearInterval(autoMiningInterval);
+      autoMiningInterval = setInterval(() => {
+        addPoints(2);
+        u.autoMiningTimeLeft -= 5;
+        if (u.autoMiningTimeLeft <= 0) {
+          u.autoMiningActive = false;
+          u.autoMiningTimeLeft = 0;
+          clearInterval(autoMiningInterval);
+          showToast('⏹️ Auto Mining finished.');
+        }
         updateUI();
-        if (autoMiningInterval) clearInterval(autoMiningInterval);
-        autoMiningInterval = setInterval(() => {
-          addPoints(2);
-          u.autoMiningTimeLeft -= 5;
-          if (u.autoMiningTimeLeft <= 0) { u.autoMiningActive=false; u.autoMiningTimeLeft=0; clearInterval(autoMiningInterval); showToast('⏹️ Auto Mining finished.'); }
-          updateUI();
-        }, 5000);
-      }, 1200);
-    }, 1200);
+      }, 5000);
+
+      this.disabled = false;
+      this.innerHTML = '<i class="fas fa-play"></i> start';
+    });
   });
 
   document.querySelectorAll('.social-icon').forEach(el => {
@@ -1336,6 +1550,19 @@
         startIntervals();
         checkDailyReward();
         syncUserToFirebase(user.uid, data);
+      }
+    }
+  });
+
+  // Close ad container with Esc key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      const container = document.getElementById('adContainer');
+      if (container.classList.contains('active')) {
+        container.classList.remove('active');
+        document.getElementById('adFrame').src = 'about:blank';
+        document.getElementById('telegramAdStatus').textContent = '';
+        showToast('Ad skipped');
       }
     }
   });
