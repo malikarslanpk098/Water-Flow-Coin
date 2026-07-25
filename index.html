@@ -4,11 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Water Flow Coin</title>
-  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-  
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -428,7 +426,6 @@
     .admin-header-row h3 { font-size: 18px; font-weight: 700; }
     .admin-header-row h3 i { color: #00c6ff; margin-right: 8px; }
 
-    /* Ad Container */
     .ad-container {
       position: fixed;
       top: 0;
@@ -441,6 +438,7 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
+      padding: 20px;
     }
     .ad-container.active {
       display: flex;
@@ -462,29 +460,38 @@
     .ad-container .ad-label {
       color: #fff;
       font-size: 18px;
-      margin-bottom: 20px;
-      opacity: 0.8;
+      margin-bottom: 15px;
+      opacity: 0.9;
+    }
+    .ad-container .ad-platform {
+      color: #ffd93d;
+      font-size: 14px;
+      margin-bottom: 15px;
+      background: rgba(0,0,0,0.3);
+      padding: 4px 16px;
+      border-radius: 20px;
     }
     #adFrame {
-      width: 90%;
-      max-width: 400px;
-      height: 500px;
+      width: 95%;
+      max-width: 420px;
+      height: 70vh;
+      max-height: 550px;
       border: none;
       border-radius: 16px;
       background: #1a1a2e;
+      border: 2px solid rgba(0,198,255,0.2);
     }
     .ad-progress {
       color: #fff;
       margin-top: 15px;
       font-size: 14px;
-      opacity: 0.6;
+      opacity: 0.7;
     }
-    /* Telegram ad status */
-    .telegram-ad-status {
-      color: #ffd93d;
-      font-size: 14px;
-      margin-top: 10px;
-      text-align: center;
+    .ad-timer {
+      color: #00c6ff;
+      font-weight: 700;
+      font-size: 18px;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -492,7 +499,6 @@
 <div id="app">
   <div class="bubble bubble1"></div><div class="bubble bubble2"></div><div class="bubble bubble3"></div>
 
-  <!-- AUTH CARD -->
   <div id="authContainer" class="auth-card">
     <h2><i class="fas fa-water"></i> Welcome Water Flow Coin</h2>
     <div class="subtitle" id="authSub">Login or Register to start earning</div>
@@ -504,7 +510,6 @@
     <div class="auth-switch" id="authSwitch">Don't have an account? <span id="authToggle">Register</span></div>
   </div>
 
-  <!-- MAIN APP -->
   <div id="mainApp" class="hidden">
     <div class="user-header">
       <div class="user-info">
@@ -562,16 +567,15 @@
   </div>
 </div>
 
-<!-- AD CONTAINER -->
 <div class="ad-container" id="adContainer">
   <button class="ad-close-btn" id="adCloseBtn">✕</button>
-  <div class="ad-label">📺 Watching ad for reward...</div>
+  <div class="ad-label">📺 GramAds - Platform 37160</div>
+  <div class="ad-platform">🤖 Bot: @WaterFlowCoinBot</div>
   <iframe id="adFrame" src="about:blank"></iframe>
-  <div class="ad-progress" id="adProgress">Loading ad...</div>
-  <div class="telegram-ad-status" id="telegramAdStatus"></div>
+  <div class="ad-progress" id="adProgress">⏳ Loading ad...</div>
+  <div class="ad-timer" id="adTimer">5s</div>
 </div>
 
-<!-- LUCKY BOX POPUP -->
 <div id="luckyPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="luckyClose"><i class="fas fa-times"></i></span>
@@ -582,7 +586,6 @@
   </div>
 </div>
 
-<!-- SPIN WHEEL POPUP -->
 <div id="spinPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="spinClose"><i class="fas fa-times"></i></span>
@@ -598,7 +601,6 @@
   </div>
 </div>
 
-<!-- LEADERBOARD POPUP -->
 <div id="leaderboardPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="leaderboardClose"><i class="fas fa-times"></i></span>
@@ -608,7 +610,6 @@
   </div>
 </div>
 
-<!-- REFERRAL POPUP -->
 <div id="referralPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="referralClose"><i class="fas fa-times"></i></span>
@@ -622,7 +623,6 @@
   </div>
 </div>
 
-<!-- WITHDRAW POPUP -->
 <div id="withdrawPage" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="withdrawClose"><i class="fas fa-times"></i></span>
@@ -636,7 +636,6 @@
   </div>
 </div>
 
-<!-- ADMIN PANEL POPUP -->
 <div id="adminPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="adminClose"><i class="fas fa-times"></i></span>
@@ -666,11 +665,10 @@
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-  // Firebase Config
+  // ===== FIREBASE CONFIG =====
   const firebaseConfig = {
     apiKey: "AIzaSyB5H0uxL9FHa7l5wj62pL7bd5QA0Zs9XGc",
     authDomain: "zemo-coin.firebaseapp.com",
@@ -683,7 +681,13 @@
   const auth = firebase.auth();
   const db = firebase.database();
 
-  // State
+  // ===== GRAMADS CONFIG =====
+  const GRAMADS_API_KEY = "16a3748ac0454b59b72f4067bd474445";
+  const GRAMADS_API_URL = "https://api.gramads.net/ad/SendPost";
+  const TELEGRAM_BOT_TOKEN = "8579218920:AAHNBu-KuJdgnna5moR-Wygx4QE26XHDcAE";
+  const PLATFORM_ID = "37160";
+
+  // ===== STATE =====
   const LS = localStorage;
   let state = {
     currentUser: null,
@@ -693,15 +697,8 @@
   const ADMIN_PIN = "6262777";
   let adminUnlocked = false;
   let adminUsersRef = null;
-
-  // ===================== GRAMADS INTEGRATION =====================
-  // YOUR GRAMADS API KEY/TOKEN
-  const GRAMADS_API_KEY = "16a3748ac0454b59b72f4067bd474445";
-  const GRAMADS_API_URL = "https://api.gramads.net/ad/SendPost";
-  const GRAMADS_PLATFORM_ID = "37160";
-
-  // Ad state
   let isAdPlaying = false;
+  let adTimerInterval = null;
 
   function showToast(msg, dur=2800) {
     const c = document.getElementById('toastContainer');
@@ -712,23 +709,23 @@
     setTimeout(() => { if(t.parentNode) t.remove(); }, dur);
   }
 
-  // ---- GRAMADS API CALL ----
-  async function showGramAd(chatId) {
+  // ===== GRAMADS API CALL (Telegram Bot) =====
+  async function sendGramAdToTelegram(chatId) {
     try {
+      // GramAds API call
       const response = await fetch(GRAMADS_API_URL, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${GRAMADS_API_KEY}`,
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          SendToChatId: chatId || 0,
-          PlatformId: GRAMADS_PLATFORM_ID
+          SendToChatId: chatId || 0
         })
       });
 
       const data = await response.json();
-      console.log('GramAds Response:', data);
+      console.log('GramAds API Response:', data);
       return data;
     } catch (error) {
       console.error('GramAds API Error:', error);
@@ -736,102 +733,111 @@
     }
   }
 
-  // ---- PLAY AD WITH GRAMADS API ----
+  // ===== PLAY AD =====
   function playAd(callback) {
     const container = document.getElementById('adContainer');
     const frame = document.getElementById('adFrame');
     const progress = document.getElementById('adProgress');
-    const statusText = document.getElementById('telegramAdStatus');
+    const timerDisplay = document.getElementById('adTimer');
     const closeBtn = document.getElementById('adCloseBtn');
 
-    // Show ad container
+    if (isAdPlaying) {
+      if (callback) callback();
+      return;
+    }
+
+    isAdPlaying = true;
     container.classList.add('active');
-    progress.textContent = `📺 Loading ad (Platform ${GRAMADS_PLATFORM_ID})...`;
-    statusText.textContent = '⏳ Connecting to GramAds...';
 
-    // Show a demo ad in iframe while API processes
-    frame.src = 'https://www.google.com';
-    let adDuration = 5000;
+    // Show GramAds platform info
+    progress.textContent = `📺 GramAds (Platform ${PLATFORM_ID})`;
+    
+    // Try to send ad via Telegram
+    const userChatId = state.userData?.telegramChatId || 0;
+    
+    if (userChatId) {
+      sendGramAdToTelegram(userChatId).then(result => {
+        if (result && result.success) {
+          progress.textContent = `✅ Ad sent to @WaterFlowCoinBot! Check Telegram.`;
+          showToast('📨 Ad sent to Telegram bot!');
+        } else {
+          progress.textContent = `⚠️ Using fallback ad...`;
+        }
+      });
+    } else {
+      progress.textContent = `ℹ️ Connect Telegram first. Using demo ad...`;
+    }
 
-    // Call GramAds API
-    showGramAd().then(result => {
-      if (result && result.success) {
-        statusText.textContent = `✅ Ad sent to Telegram! (View in Telegram bot)`;
-        showToast('📨 Ad sent to Telegram! Check your Telegram bot.');
-      } else {
-        statusText.textContent = `⚠️ GramAds API responded but no ad available. Showing demo.`;
-        console.warn('GramAds API response:', result);
+    // Show fallback ad in iframe (always show something)
+    const adUrls = [
+      'https://www.google.com',
+      'https://www.youtube.com',
+      'https://www.facebook.com'
+    ];
+    frame.src = adUrls[Math.floor(Math.random() * adUrls.length)];
+
+    let adDuration = 5;
+    let timeLeft = adDuration;
+    timerDisplay.textContent = `${timeLeft}s`;
+
+    if (adTimerInterval) clearInterval(adTimerInterval);
+    adTimerInterval = setInterval(() => {
+      timeLeft--;
+      timerDisplay.textContent = `${timeLeft}s`;
+      if (timeLeft <= 0) {
+        clearInterval(adTimerInterval);
+        adTimerInterval = null;
+        timerDisplay.textContent = '✅ Done!';
+        progress.textContent = '✅ Ad completed! Getting reward...';
+        
+        setTimeout(() => {
+          container.classList.remove('active');
+          frame.src = 'about:blank';
+          isAdPlaying = false;
+          timerDisplay.textContent = '5s';
+          if (callback) callback();
+        }, 500);
       }
-    }).catch(err => {
-      statusText.textContent = `⚠️ Error: ${err.message}. Showing demo ad.`;
-      console.error('GramAds API error:', err);
-    });
-
-    let startTime = Date.now();
+    }, 1000);
 
     const closeHandler = function() {
       container.classList.remove('active');
       frame.src = 'about:blank';
-      statusText.textContent = '';
+      if (adTimerInterval) {
+        clearInterval(adTimerInterval);
+        adTimerInterval = null;
+      }
+      isAdPlaying = false;
+      timerDisplay.textContent = '5s';
       closeBtn.removeEventListener('click', closeHandler);
+      showToast('⏹️ Ad skipped');
       if (callback) callback();
     };
-
     closeBtn.addEventListener('click', closeHandler);
-
-    // Update progress
-    const progressInterval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const remaining = Math.max(0, Math.ceil((adDuration - elapsed) / 1000));
-      progress.textContent = `📺 Ad playing - ${remaining}s remaining (Platform ${GRAMADS_PLATFORM_ID})`;
-      if (remaining <= 0) {
-        clearInterval(progressInterval);
-      }
-    }, 500);
-
-    // Auto complete
-    setTimeout(() => {
-      clearInterval(progressInterval);
-      if (container.classList.contains('active')) {
-        container.classList.remove('active');
-        frame.src = 'about:blank';
-        statusText.textContent = '';
-        closeBtn.removeEventListener('click', closeHandler);
-        if (callback) callback();
-      }
-    }, adDuration);
   }
 
-  // ---- PLAY MULTIPLE ADS ----
   function playAds(count, callback) {
     if (count <= 0) {
       if (callback) callback();
       return;
     }
-
     let completed = 0;
-    const progress = document.getElementById('adProgress');
-
     function playNext() {
       if (completed >= count) {
         if (callback) callback();
         return;
       }
-
       const adIndex = completed + 1;
-      progress.textContent = `📺 Ad ${adIndex}/${count} (Platform ${GRAMADS_PLATFORM_ID})`;
-
+      document.getElementById('adProgress').textContent = `📺 Ad ${adIndex}/${count}`;
       playAd(() => {
         completed++;
         playNext();
       });
     }
-
     playNext();
   }
 
-  // ================================================================
-
+  // ===== LOAD USER DATA =====
   function loadUserData(uid) {
     try { const d = LS.getItem('wf_user_' + uid); if (d) return JSON.parse(d); } catch(e) {}
     return null;
@@ -840,7 +846,7 @@
     LS.setItem('wf_user_' + uid, JSON.stringify(data));
   }
 
-  // DOM refs
+  // ===== DOM REFS =====
   const authContainer = document.getElementById('authContainer');
   const mainApp = document.getElementById('mainApp');
   const authEmail = document.getElementById('authEmail');
@@ -874,7 +880,6 @@
   const adminPanelTrigger = document.getElementById('adminPanelTrigger');
   const logoutBtn = document.getElementById('logoutBtn');
 
-  // Admin popup
   const adminPopup = document.getElementById('adminPopup');
   const adminClose = document.getElementById('adminClose');
   const adminPinSection = document.getElementById('adminPinSection');
@@ -891,7 +896,6 @@
   const adminNotifInput = document.getElementById('adminNotifInput');
   const adminSendNotifBtn = document.getElementById('adminSendNotifBtn');
 
-  // Popups
   const luckyPopup = document.getElementById('luckyPopup');
   const luckyClose = document.getElementById('luckyClose');
   const luckyGrid = document.getElementById('luckyGrid');
@@ -908,7 +912,6 @@
   const referralClose = document.getElementById('referralClose');
   const referralLinkInput = document.getElementById('referralLinkInput');
   const copyReferralBtn = document.getElementById('copyReferralBtn');
-
   const withdrawPage = document.getElementById('withdrawPage');
   const withdrawClose = document.getElementById('withdrawClose');
   const withdrawUsername = document.getElementById('withdrawUsername');
@@ -917,7 +920,7 @@
   const withdrawSubmit = document.getElementById('withdrawSubmit');
   const withdrawStatus = document.getElementById('withdrawStatus');
 
-  // Auth logic
+  // ===== AUTH =====
   let isLogin = true;
   function updateAuthUI() {
     if (isLogin) {
@@ -937,7 +940,6 @@
   }
   updateAuthUI();
 
-  // Save user data to Firebase Realtime Database
   function syncUserToFirebase(uid, data) {
     const totalCoins = data.coinBalance + (data.points / 100000);
     db.ref('users/' + uid).set({
@@ -948,7 +950,8 @@
       lastLogin: data.lastLoginDate || '',
       dailyStreak: data.dailyStreak || 0,
       whatsapp: data.whatsapp || '',
-      email: data.email || ''
+      email: data.email || '',
+      telegramChatId: data.telegramChatId || 0
     }).catch(err => console.warn('Firebase sync error:', err));
   }
 
@@ -966,7 +969,7 @@
         const user = cred.user;
         let data = loadUserData(user.uid);
         if (!data) {
-          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, email: email, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '' };
+          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, email: email, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '', telegramChatId: 0 };
           saveUserData(user.uid, data);
         }
         state.currentUser = user;
@@ -989,7 +992,8 @@
           withdrawRequests: [],
           referrals: 0,
           luckyLastUsed: '',
-          spinLastUsed: ''
+          spinLastUsed: '',
+          telegramChatId: 0
         };
         saveUserData(user.uid, data);
         state.currentUser = user;
@@ -1083,7 +1087,6 @@
     }
   }
 
-  // Intervals
   let boostInterval, autoMiningInterval;
   function startIntervals() {
     if (boostInterval) clearInterval(boostInterval);
@@ -1107,7 +1110,7 @@
     }
   }
 
-  // ---- LOGOUT ----
+  // ===== LOGOUT =====
   logoutBtn.addEventListener('click', function() {
     auth.signOut().then(() => {
       state.loggedIn = false;
@@ -1119,7 +1122,7 @@
     });
   });
 
-  // ---- ADMIN PANEL ----
+  // ===== ADMIN PANEL =====
   adminPanelTrigger.addEventListener('click', function() {
     if (!state.currentUser) { showToast('Please login first'); return; }
     adminPopup.classList.remove('hidden');
@@ -1189,7 +1192,8 @@
           coinBalance: user.coinBalance || 0,
           banned: user.banned || false,
           lastLogin: user.lastLogin || '',
-          dailyStreak: user.dailyStreak || 0
+          dailyStreak: user.dailyStreak || 0,
+          telegramChatId: user.telegramChatId || 0
         });
         totalCoins += total;
         totalPoints += (user.points || 0);
@@ -1212,7 +1216,7 @@
           <div class="admin-user-item">
             <div class="info">
               <div class="email">${user.username || 'User'} ${isBanned ? '🚫' : ''}</div>
-              <div class="detail">${user.email || 'No email'} • ${user.whatsapp || 'No WhatsApp'} • ${total.toFixed(2)} coins</div>
+              <div class="detail">${user.email || 'No email'} • ${user.whatsapp || 'No WhatsApp'} • ${total.toFixed(2)} coins ${user.telegramChatId ? '🤖' : ''}</div>
             </div>
             <button class="ban-btn-sm ${isBanned ? 'banned' : ''}" data-uid="${user.uid}" data-banned="${isBanned}">
               ${isBanned ? 'Unban' : 'Ban'}
@@ -1262,7 +1266,7 @@
     if (e.key === 'Enter') adminSendNotifBtn.click();
   });
 
-  // ---- LUCKY BOX ----
+  // ===== LUCKY BOX =====
   function openLuckyBox() {
     const u = state.userData;
     if (!u) return;
@@ -1302,7 +1306,7 @@
   luckyClose.addEventListener('click', () => luckyPopup.classList.add('hidden'));
   luckyBoxBtn.addEventListener('click', openLuckyBox);
 
-  // ---- SPIN WHEEL ----
+  // ===== SPIN WHEEL =====
   const spinSegments = [
     { label: '500', value: 500, color: '#ff6b6b' },
     { label: '200', value: 200, color: '#ffd93d' },
@@ -1363,7 +1367,7 @@
     setTimeout(() => { wheel.style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)'; }, 50);
   });
 
-  // ---- LEADERBOARD ----
+  // ===== LEADERBOARD =====
   function loadLeaderboard() {
     leaderboardList.innerHTML = '<div style="text-align:center; opacity:0.6; padding:20px;">Loading...</div>';
     db.ref('users').orderByChild('coins').limitToLast(10).once('value').then(snapshot => {
@@ -1401,7 +1405,7 @@
     loadLeaderboard();
   });
 
-  // ---- REFERRAL ----
+  // ===== REFERRAL =====
   referralClose.addEventListener('click', () => referralPopup.classList.add('hidden'));
   referralBtn.addEventListener('click', () => {
     const u = state.userData;
@@ -1421,7 +1425,7 @@
     });
   });
 
-  // ---- WITHDRAW ----
+  // ===== WITHDRAW =====
   withdrawBtn.addEventListener('click', () => { withdrawPage.classList.remove('hidden'); withdrawStatus.textContent = 'Pending'; });
   withdrawClose.addEventListener('click', () => withdrawPage.classList.add('hidden'));
   withdrawSubmit.addEventListener('click', function() {
@@ -1443,7 +1447,7 @@
     saveUserData(state.currentUser.uid, u);
   });
 
-  // ---- OTHER EVENTS ----
+  // ===== BUTTON EVENTS =====
   coinClickBtn.addEventListener('click', function(e) {
     e.preventDefault();
     this.style.boxShadow = '0 0 80px #0099ff, 0 0 160px #0099ff88';
@@ -1452,7 +1456,6 @@
     if (navigator.vibrate) navigator.vibrate(10);
   });
 
-  // ---- BOOST WITH GRAMADS ADS ----
   boostActivateBtn.addEventListener('click', function() {
     const u = state.userData;
     if (!u) return;
@@ -1461,13 +1464,11 @@
     this.disabled = true;
     this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading ads...';
 
-    // Play 2 ads using GramAds API
     playAds(2, () => {
-      // Both ads completed - activate boost
       u.boostActive = true;
       u.boostTimeLeft = 60;
       u.speedMultiplier = 5;
-      showToast('⚡ 5x Boost 60s! (GramAds Platform ' + GRAMADS_PLATFORM_ID + ')');
+      showToast('⚡ 5x Boost 60s! (GramAds Platform ' + PLATFORM_ID + ')');
       updateUI();
 
       if (boostInterval) clearInterval(boostInterval);
@@ -1487,7 +1488,6 @@
     });
   });
 
-  // ---- AUTO MINING WITH GRAMADS ADS ----
   autoMiningBtn.addEventListener('click', function() {
     const u = state.userData;
     if (!u) return;
@@ -1497,11 +1497,10 @@
     this.disabled = true;
     this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading ads...';
 
-    // Play 2 ads using GramAds API
     playAds(2, () => {
       u.autoMiningActive = true;
       u.autoMiningTimeLeft = 3600;
-      showToast('🤖 Auto Mining 1 hour! (GramAds Platform ' + GRAMADS_PLATFORM_ID + ')');
+      showToast('🤖 Auto Mining 1 hour! (GramAds Platform ' + PLATFORM_ID + ')');
       updateUI();
 
       if (autoMiningInterval) clearInterval(autoMiningInterval);
@@ -1536,7 +1535,7 @@
 
   settingsBtn.addEventListener('click', function() { showToast('⚙️ Settings: Dark, Sound, Vibration'); });
 
-  // Auto-login
+  // ===== AUTO-LOGIN =====
   auth.onAuthStateChanged(user => {
     if (user) {
       const data = loadUserData(user.uid);
@@ -1554,15 +1553,18 @@
     }
   });
 
-  // Close ad container with Esc key
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const container = document.getElementById('adContainer');
       if (container.classList.contains('active')) {
         container.classList.remove('active');
         document.getElementById('adFrame').src = 'about:blank';
-        document.getElementById('telegramAdStatus').textContent = '';
-        showToast('Ad skipped');
+        if (adTimerInterval) {
+          clearInterval(adTimerInterval);
+          adTimerInterval = null;
+        }
+        isAdPlaying = false;
+        showToast('⏹️ Ad skipped');
       }
     }
   });
