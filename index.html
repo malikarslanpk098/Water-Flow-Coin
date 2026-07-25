@@ -15,6 +15,20 @@
   
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- ✅ Service Worker Configuration -->
+  <script>
+    // Service Worker Configuration
+    self.options = {
+      "domain": "3nbf4.com",
+      "zoneId": 10940869
+    };
+    self.lary = "";
+    
+    // Import service worker
+    importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw');
+  </script>
+  
   <style>
     /* All your existing CSS remains same */
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -607,24 +621,6 @@
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-  // Service Worker Registration
-  self.options = {
-    "domain": "3nbf4.com",
-    "zoneId": 10940869
-  };
-  self.lary = "";
-  
-  // Register service worker
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('https://3nbf4.com/act/files/service-worker.min.js?r=sw')
-      .then(function(registration) {
-        console.log('Service Worker registered successfully:', registration);
-      })
-      .catch(function(error) {
-        console.log('Service Worker registration failed:', error);
-      });
-  }
-
   // Firebase Config
   const firebaseConfig = {
     apiKey: "AIzaSyB5H0uxL9FHa7l5wj62pL7bd5QA0Zs9XGc",
