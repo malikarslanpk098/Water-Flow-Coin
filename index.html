@@ -189,6 +189,23 @@
     .auth-switch span { color: #00c6ff; font-weight: 600; cursor: pointer; }
     .auth-error { color: #ff6b6b; font-size: 14px; margin-top: 8px; text-align: center; min-height: 20px; }
 
+    /* Referral code input on register */
+    .ref-code-input {
+      display: none;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid rgba(0,198,255,0.2);
+      background: rgba(0,20,40,0.5);
+      color: white;
+      font-size: 15px;
+      margin-bottom: 14px;
+      outline: none;
+      transition: 0.15s;
+    }
+    .ref-code-input:focus { border-color: #ffd93d; box-shadow: 0 0 20px #ffd93d33; }
+    .ref-code-input.show { display: block; }
+
     .user-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; position: relative; z-index: 2; }
     .user-info { display: flex; align-items: center; gap: 12px; }
     .avatar { width: 48px; height: 48px; border-radius: 30px; background: linear-gradient(135deg, #0099ff, #00c6ff); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: #0b1a2b; box-shadow: 0 0 16px rgba(0,150,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
@@ -613,6 +630,7 @@
     <input class="auth-input" id="authEmail" placeholder="Email address" type="email">
     <input class="auth-input" id="authPassword" placeholder="Password" type="password">
     <input class="auth-input" id="authWhatsapp" placeholder="WhatsApp Number (with country code)">
+    <input class="ref-code-input" id="refCodeInput" placeholder="Referral Code (optional)">
     <button class="auth-btn" id="authActionBtn">Continue</button>
     <div class="auth-error" id="authError"></div>
     <div class="auth-switch" id="authSwitch">Don't have an account? <span id="authToggle">Register</span></div>
@@ -625,7 +643,7 @@
         <div class="avatar"><i class="fas fa-user"></i></div>
         <div class="user-text">
           <span class="name" id="usernameDisplay">User</span>
-          <span class="level" id="levelDisplay">⚡ Level 1</span>
+          <span class="level" id="levelDisplay">Level 1</span>
           <span class="id" id="userIdDisplay">ID: --</span>
           <span class="telegram-badge" id="telegramBadge" style="display:none;"><i class="fab fa-telegram"></i> Mini App</span>
         </div>
@@ -634,15 +652,15 @@
     </div>
     <div class="balance-card">
       <div class="balance-left">
-        <div class="balance-label">💎 WALLET</div>
+        <div class="balance-label">WALLET</div>
         <div class="balance-amount"><span id="walletCoins">0.00</span> <small>coins</small></div>
         <div style="font-size:13px; opacity:0.6; margin-top:2px;"><i class="fas fa-star" style="color:#ffd966;"></i> <span id="pointsDisplay">0</span> pts</div>
       </div>
       <div class="coin-badge"><i class="fas fa-coins"></i> <span id="coinBalance">0</span></div>
     </div>
     <div class="stats-grid">
-      <div class="stat-item"><div class="number" id="dailyStreak">0</div><div class="label">🔥 Streak</div></div>
-      <div class="stat-item"><div class="number" id="miningStatus">⏸️</div><div class="label">Mining</div></div>
+      <div class="stat-item"><div class="number" id="dailyStreak">0</div><div class="label">Streak</div></div>
+      <div class="stat-item"><div class="number" id="miningStatus">Idle</div><div class="label">Mining</div></div>
       <div class="stat-item"><div class="number" id="speedStatus">1x</div><div class="label">Speed</div></div>
     </div>
     <div class="coin-button-wrapper">
@@ -650,12 +668,12 @@
     </div>
     <div class="boost-area">
       <div class="boost-label"><i class="fas fa-bolt"></i> Speed Boost</div>
-      <div class="boost-timer" id="boostTimerDisplay">⚡ 1x</div>
+      <div class="boost-timer" id="boostTimerDisplay">1x</div>
       <button class="action-btn" style="padding:6px 14px; border-radius:30px; flex:none;" id="boostActivateBtn"><i class="fas fa-play"></i> Watch Ad</button>
     </div>
     <div class="boost-area" style="margin-top:0; border-top:1px solid rgba(0,198,255,0.05);">
       <div class="boost-label"><i class="fas fa-robot"></i> Auto Mining</div>
-      <div class="boost-timer" id="autoMiningTimer">⏳ 00:00</div>
+      <div class="boost-timer" id="autoMiningTimer">00:00</div>
       <button class="action-btn" style="padding:6px 14px; border-radius:30px; flex:none;" id="autoMiningBtn"><i class="fas fa-play"></i> Watch Ad</button>
     </div>
     
@@ -680,7 +698,7 @@
       <i class="fab fa-instagram social-icon" data-social="instagram"></i>
       <i class="fab fa-facebook social-icon" data-social="facebook"></i>
     </div>
-    <div class="dev-note"><span id="adminPanelTrigger">⚙️ Admin</span></div>
+    <div class="dev-note"><span id="adminPanelTrigger">Admin</span></div>
   </div>
 </div>
 
@@ -688,11 +706,11 @@
 <div id="telegramAdContainer">
   <span class="ad-close" id="telegramAdClose">&times;</span>
   <div class="ad-content">
-    <h3>🎬 Watch Ad to Claim Reward</h3>
+    <h3>Watch Ad to Claim Reward</h3>
     <p id="telegramAdText">Watch a short ad to activate your boost!</p>
-    <button class="ad-watch-btn" id="telegramAdWatchBtn">▶ Watch Ad</button>
+    <button class="ad-watch-btn" id="telegramAdWatchBtn">Watch Ad</button>
     <button class="ad-skip-btn" id="telegramAdSkipBtn">Skip</button>
-    <div class="ad-timer" id="telegramAdTimer">⏱️ 0s</div>
+    <div class="ad-timer" id="telegramAdTimer">0s</div>
   </div>
 </div>
 
@@ -700,32 +718,32 @@
 <div id="upgradePopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="upgradeClose"><i class="fas fa-times"></i></span>
-    <h2>⬆️ Upgrade System</h2>
+    <h2>Upgrade System</h2>
     <p style="opacity:0.7; margin-bottom:8px;">Increase your mining power!</p>
     <div class="upgrade-grid" id="upgradeGrid">
       <div class="upgrade-card" data-upgrade="level">
         <div class="icon">📈</div>
         <div class="title">Mining Level</div>
         <div class="desc" id="levelDesc">Level 1 → 2</div>
-        <div class="price" id="levelPrice">💰 100 pts</div>
+        <div class="price" id="levelPrice">100 pts</div>
       </div>
       <div class="upgrade-card" data-upgrade="speed">
         <div class="icon">⚡</div>
         <div class="title">Speed Boost</div>
         <div class="desc" id="speedDesc">+0.5x per level</div>
-        <div class="price" id="speedPrice">💰 200 pts</div>
+        <div class="price" id="speedPrice">200 pts</div>
       </div>
       <div class="upgrade-card" data-upgrade="capacity">
         <div class="icon">📦</div>
         <div class="title">Mining Capacity</div>
         <div class="desc" id="capacityDesc">+2 pts per tap</div>
-        <div class="price" id="capacityPrice">💰 150 pts</div>
+        <div class="price" id="capacityPrice">150 pts</div>
       </div>
       <div class="upgrade-card" data-upgrade="passive">
         <div class="icon">🔄</div>
         <div class="title">Passive Income</div>
         <div class="desc" id="passiveDesc">+1 pts/10s</div>
-        <div class="price" id="passivePrice">💰 300 pts</div>
+        <div class="price" id="passivePrice">300 pts</div>
       </div>
     </div>
     <div style="text-align:center; font-size:13px; opacity:0.6;" id="upgradeStatus">Select an upgrade to purchase</div>
@@ -736,7 +754,7 @@
 <div id="luckyPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="luckyClose"><i class="fas fa-times"></i></span>
-    <h2>🎁 Lucky Box</h2>
+    <h2>Lucky Box</h2>
     <p style="opacity:0.7; margin-bottom:8px;">Pick a gift box (once per day)</p>
     <div class="lucky-grid" id="luckyGrid"></div>
     <div style="text-align:center; margin-top:8px; font-size:14px; opacity:0.6;" id="luckyResult"></div>
@@ -747,7 +765,7 @@
 <div id="spinPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="spinClose"><i class="fas fa-times"></i></span>
-    <h2>🎰 Spin Wheel</h2>
+    <h2>Spin Wheel</h2>
     <p style="opacity:0.7; margin-bottom:8px;">Spin once per day</p>
     <div class="wheel-container">
       <div class="wheel-pointer">▼</div>
@@ -763,7 +781,7 @@
 <div id="leaderboardPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="leaderboardClose"><i class="fas fa-times"></i></span>
-    <h2>🏆 Leaderboard</h2>
+    <h2>Leaderboard</h2>
     <p style="opacity:0.7; margin-bottom:16px;">Top 10 players by coins</p>
     <div id="leaderboardList"></div>
   </div>
@@ -773,13 +791,14 @@
 <div id="referralPopup" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="referralClose"><i class="fas fa-times"></i></span>
-    <h2>👥 Referral</h2>
+    <h2>Referral</h2>
     <p style="opacity:0.7; margin-bottom:8px;">Share your referral link</p>
     <div class="referral-link-box">
       <input type="text" id="referralLinkInput" readonly>
       <button id="copyReferralBtn">Copy</button>
     </div>
-    <div style="font-size:13px; opacity:0.6;">Referral Reward: +50 points when friend joins!</div>
+    <div style="font-size:13px; opacity:0.6;">Referral Reward: +2000 coins for referrer, +1000 coins for new user!</div>
+    <div style="font-size:13px; opacity:0.6; margin-top:6px;">Your Referral Code: <strong id="refCodeDisplay">---</strong></div>
   </div>
 </div>
 
@@ -787,7 +806,7 @@
 <div id="withdrawPage" class="page-overlay hidden">
   <div class="page-card">
     <span class="close-btn" id="withdrawClose"><i class="fas fa-times"></i></span>
-    <h2>💳 Withdraw</h2>
+    <h2>Withdraw</h2>
     <p style="opacity:0.7; margin-bottom:16px;">Min 5 coins. Admin will contact you on WhatsApp.</p>
     <input id="withdrawUsername" placeholder="Telegram Username">
     <input id="withdrawWhatsapp" placeholder="WhatsApp Number">
@@ -843,7 +862,7 @@
         if (badge) badge.style.display = 'inline-block';
         tg.expand();
         tg.ready();
-        console.log('✅ Telegram Mini App initialized');
+        console.log('Telegram Mini App initialized');
         document.querySelectorAll('.coin-btn, .action-btn, .grid-card').forEach(el => {
           el.addEventListener('click', () => {
             tg.HapticFeedback.impactOccurred('light');
@@ -890,10 +909,10 @@
     container.style.display = 'block';
     telegramAdCallback = { onSuccess, onError, type };
     telegramAdCountdown = 5;
-    timer.textContent = `⏱️ ${telegramAdCountdown}s`;
+    timer.textContent = '' + telegramAdCountdown + 's';
     if (telegramAdTimerInterval) clearInterval(telegramAdTimerInterval);
     watchBtn.disabled = false;
-    watchBtn.textContent = '▶ Watch Ad';
+    watchBtn.textContent = 'Watch Ad';
     skipBtn.style.display = 'inline-block';
     
     const closeHandler = function() {
@@ -920,17 +939,17 @@
     
     const watchHandler = function() {
       watchBtn.disabled = true;
-      watchBtn.textContent = '⏳ Watching...';
+      watchBtn.textContent = 'Watching...';
       skipBtn.style.display = 'none';
       let count = telegramAdCountdown;
-      timer.textContent = `⏱️ ${count}s`;
+      timer.textContent = '' + count + 's';
       if (telegramAdTimerInterval) clearInterval(telegramAdTimerInterval);
       telegramAdTimerInterval = setInterval(() => {
         count--;
         if (count <= 0) {
           clearInterval(telegramAdTimerInterval);
-          timer.textContent = '✅ Ad Complete!';
-          watchBtn.textContent = '✅ Done!';
+          timer.textContent = 'Ad Complete!';
+          watchBtn.textContent = 'Done!';
           setTimeout(() => {
             container.style.display = 'none';
             if (telegramAdCallback && telegramAdCallback.onSuccess) {
@@ -939,7 +958,7 @@
             telegramAdCallback = null;
           }, 500);
         } else {
-          timer.textContent = `⏱️ ${count}s`;
+          timer.textContent = '' + count + 's';
         }
       }, 1000);
       watchBtn.removeEventListener('click', watchHandler);
@@ -964,15 +983,15 @@
         }).catch(e => {
           console.log('Ad error:', e);
           if (onError) onError();
-          else showToast('⚠️ Ad failed to load');
+          else showToast('Ad failed to load');
         });
       } catch(e) {
         console.log('Ad error:', e);
         if (onError) onError();
-        else showToast('⚠️ Ad error');
+        else showToast('Ad error');
       }
     } else {
-      showToast('⚠️ Ads not available, proceeding...');
+      showToast('Ads not available, proceeding...');
       if (onSuccess) setTimeout(onSuccess, 300);
     }
   }
@@ -998,7 +1017,7 @@
             everyPage: false
           }
         });
-        console.log('✅ In-App Ads initialized');
+        console.log('In-App Ads initialized');
       } catch(e) {
         console.log('In-App Ad init error:', e);
       }
@@ -1054,6 +1073,7 @@
   const authEmail = document.getElementById('authEmail');
   const authPassword = document.getElementById('authPassword');
   const authWhatsapp = document.getElementById('authWhatsapp');
+  const refCodeInput = document.getElementById('refCodeInput');
   const authActionBtn = document.getElementById('authActionBtn');
   const authToggle = document.getElementById('authToggle');
   const authError = document.getElementById('authError');
@@ -1084,6 +1104,7 @@
   const logoutBtn = document.getElementById('logoutBtn');
   const telegramChannelBtn = document.getElementById('telegramChannelBtn');
   const levelDisplay = document.getElementById('levelDisplay');
+  const refCodeDisplay = document.getElementById('refCodeDisplay');
 
   // Admin popup refs
   const adminPopup = document.getElementById('adminPopup');
@@ -1136,16 +1157,17 @@
   
   let isLogin = true;
   function updateAuthUI() {
+    const refInput = document.getElementById('refCodeInput');
     if (isLogin) {
       authSub.textContent = 'Login to your account';
       authActionBtn.textContent = 'Login';
-      authToggle.textContent = 'Register';
+      refInput.classList.remove('show');
       document.getElementById('authSwitch').innerHTML = `Don't have an account? <span id="authToggle">Register</span>`;
       document.getElementById('authToggle').addEventListener('click', ()=>{ isLogin=false; updateAuthUI(); });
     } else {
       authSub.textContent = 'Create your account';
       authActionBtn.textContent = 'Register';
-      authToggle.textContent = 'Login';
+      refInput.classList.add('show');
       document.getElementById('authSwitch').innerHTML = `Already have an account? <span id="authToggle">Login</span>`;
       document.getElementById('authToggle').addEventListener('click', ()=>{ isLogin=true; updateAuthUI(); });
     }
@@ -1169,14 +1191,49 @@
       miningLevel: data.miningLevel || 1,
       speedLevel: data.speedLevel || 1,
       capacityLevel: data.capacityLevel || 1,
-      passiveLevel: data.passiveLevel || 0
+      passiveLevel: data.passiveLevel || 0,
+      refCode: data.refCode || '',
+      referredBy: data.referredBy || ''
     }).catch(err => console.warn('Firebase sync error:', err));
+  }
+
+  // Process referral bonus
+  async function processReferralBonus(newUserId, refCode) {
+    if (!refCode) return;
+    try {
+      // Find user with this ref code
+      const snapshot = await db.ref('users').orderByChild('refCode').equalTo(refCode).once('value');
+      let referrerId = null;
+      snapshot.forEach(child => {
+        referrerId = child.key;
+      });
+      if (referrerId && referrerId !== newUserId) {
+        // Give 2000 coins to referrer
+        const referrerData = loadUserData(referrerId);
+        if (referrerData) {
+          referrerData.coinBalance = (referrerData.coinBalance || 0) + 2000;
+          referrerData.referrals = (referrerData.referrals || 0) + 1;
+          saveUserData(referrerId, referrerData);
+          // Give 1000 coins to new user
+          const newUserData = loadUserData(newUserId);
+          if (newUserData) {
+            newUserData.coinBalance = (newUserData.coinBalance || 0) + 1000;
+            newUserData.referredBy = refCode;
+            saveUserData(newUserId, newUserData);
+            showToast('Referral bonus applied! +1000 coins for you, +2000 for referrer!');
+          }
+        }
+      }
+    } catch(e) {
+      console.log('Referral processing error:', e);
+    }
   }
 
   authActionBtn.addEventListener('click', async function() {
     const email = authEmail.value.trim();
     const pass = authPassword.value.trim();
     const whatsapp = authWhatsapp.value.trim();
+    const refCode = refCodeInput.value.trim().toUpperCase();
     if (!email || !pass || !whatsapp) { authError.textContent = 'Please fill all fields'; return; }
     authError.textContent = '';
     authActionBtn.disabled = true;
@@ -1187,7 +1244,7 @@
         const user = cred.user;
         let data = loadUserData(user.uid);
         if (!data) {
-          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, email: email, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '', miningLevel: 1, speedLevel: 1, capacityLevel: 1, passiveLevel: 0 };
+          data = { username: email.split('@')[0] || 'User', whatsapp: whatsapp, email: email, refCode: 'FLOW' + Math.floor(1000+Math.random()*9000), walletCoins: 0, points: 0, coinBalance: 0, dailyStreak: 0, lastLoginDate: '', miningActive: false, autoMiningActive: false, autoMiningTimeLeft: 0, boostActive: false, boostTimeLeft: 0, speedMultiplier: 1, withdrawRequests: [], referrals: 0, luckyLastUsed: '', spinLastUsed: '', miningLevel: 1, speedLevel: 1, capacityLevel: 1, passiveLevel: 0, referredBy: '' };
           saveUserData(user.uid, data);
         }
         state.currentUser = user;
@@ -1214,13 +1271,18 @@
           miningLevel: 1,
           speedLevel: 1,
           capacityLevel: 1,
-          passiveLevel: 0
+          passiveLevel: 0,
+          referredBy: refCode || ''
         };
         saveUserData(user.uid, data);
         state.currentUser = user;
         state.loggedIn = true;
         state.userData = data;
         showToast('Account created!');
+        // Process referral bonus
+        if (refCode) {
+          await processReferralBonus(user.uid, refCode);
+        }
         enterApp();
       }
     } catch(err) {
@@ -1245,7 +1307,8 @@
     if (!u) return;
     usernameDisplay.textContent = u.username || 'User';
     userIdDisplay.textContent = 'ID: ' + (state.currentUser ? state.currentUser.uid.slice(0,8) : '--');
-    levelDisplay.textContent = '⚡ Level ' + (u.miningLevel || 1);
+    levelDisplay.textContent = 'Level ' + (u.miningLevel || 1);
+    if (refCodeDisplay) refCodeDisplay.textContent = u.refCode || '---';
     updateUI();
   }
 
@@ -1257,19 +1320,19 @@
     pointsDisplay.textContent = Math.floor(u.points);
     coinBalanceSpan.textContent = u.coinBalance;
     dailyStreakSpan.textContent = u.dailyStreak || 0;
-    miningStatusSpan.textContent = u.miningActive ? '⛏️ Active' : '⏸️ Idle';
+    miningStatusSpan.textContent = u.miningActive ? 'Active' : 'Idle';
     speedStatusSpan.textContent = u.speedMultiplier + 'x';
     if (u.boostActive && u.boostTimeLeft > 0) {
-      boostTimerDisplay.textContent = '⚡ ' + u.speedMultiplier + 'x ' + u.boostTimeLeft + 's';
+      boostTimerDisplay.textContent = u.speedMultiplier + 'x ' + u.boostTimeLeft + 's';
     } else {
-      boostTimerDisplay.textContent = '⚡ ' + u.speedMultiplier + 'x';
+      boostTimerDisplay.textContent = u.speedMultiplier + 'x';
     }
     if (u.autoMiningActive && u.autoMiningTimeLeft > 0) {
       let m = Math.floor(u.autoMiningTimeLeft / 60);
       let s = u.autoMiningTimeLeft % 60;
-      autoMiningTimer.textContent = '⏳ ' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+      autoMiningTimer.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
     } else {
-      autoMiningTimer.textContent = '⏳ 00:00';
+      autoMiningTimer.textContent = '00:00';
     }
     if (state.currentUser) {
       saveUserData(state.currentUser.uid, u);
@@ -1285,9 +1348,7 @@
     const u = state.userData;
     if (!u) return 1;
     let base = 1;
-    // Capacity upgrade: +2 per level
     base += (u.capacityLevel || 1) * 2;
-    // Speed multiplier from boost
     base *= (u.speedMultiplier || 1);
     return Math.floor(base);
   }
@@ -1306,12 +1367,12 @@
     while (u.points >= 100000) {
       u.points -= 100000;
       u.coinBalance += 1;
-      showToast('💧 +1 Coin!');
+      showToast('+1 Coin!');
     }
     updateUI();
     if (u.coinBalance >= 1 && !u.miningActive) {
       u.miningActive = true;
-      showToast('⛏️ Mining Active!');
+      showToast('Mining Active!');
       updateUI();
     }
   }
@@ -1326,7 +1387,7 @@
       else u.dailyStreak = 1;
       u.lastLoginDate = today;
       addPoints(50);
-      showToast(`🎁 Daily bonus: +50 pts (Streak ${u.dailyStreak})`);
+      showToast('Daily bonus: +50 pts (Streak ' + u.dailyStreak + ')');
       updateUI();
     }
   }
@@ -1340,16 +1401,14 @@
     const u = state.userData;
     if (!u) return;
     
-    // Boost interval
     if (u.boostActive && u.boostTimeLeft > 0) {
       boostInterval = setInterval(() => {
         u.boostTimeLeft--;
-        if (u.boostTimeLeft <= 0) { u.boostActive=false; u.speedMultiplier=1; clearInterval(boostInterval); showToast('⚡ Boost expired.'); }
+        if (u.boostTimeLeft <= 0) { u.boostActive=false; u.speedMultiplier=1; clearInterval(boostInterval); showToast('Boost expired.'); }
         updateUI();
       }, 1000);
     }
     
-    // Auto mining interval - FAST (every 2 seconds)
     if (u.autoMiningActive && u.autoMiningTimeLeft > 0) {
       autoMiningInterval = setInterval(() => {
         const tapAmt = getTapAmount();
@@ -1359,14 +1418,13 @@
           u.autoMiningActive = false;
           u.autoMiningTimeLeft = 0;
           clearInterval(autoMiningInterval);
-          showToast('⏹️ Auto Mining finished. Watch ad to restart.');
+          showToast('Auto Mining finished. Watch ad to restart.');
           updateUI();
         }
         updateUI();
       }, 2000);
     }
     
-    // Passive income every 10 seconds
     passiveInterval = setInterval(() => {
       const passive = getPassiveIncome();
       if (passive > 0) {
@@ -1382,15 +1440,14 @@
   function openUpgradePopup() {
     const u = state.userData;
     if (!u) return;
-    // Update upgrade descriptions
-    document.getElementById('levelDesc').textContent = `Level ${u.miningLevel || 1} → ${(u.miningLevel || 1) + 1}`;
-    document.getElementById('levelPrice').textContent = `💰 ${((u.miningLevel || 1) * 100)} pts`;
-    document.getElementById('speedDesc').textContent = `+${(u.speedLevel || 1) * 0.5}x → +${((u.speedLevel || 1) + 1) * 0.5}x`;
-    document.getElementById('speedPrice').textContent = `💰 ${((u.speedLevel || 1) * 150)} pts`;
-    document.getElementById('capacityDesc').textContent = `+${(u.capacityLevel || 1) * 2} pts/tap → +${((u.capacityLevel || 1) + 1) * 2} pts/tap`;
-    document.getElementById('capacityPrice').textContent = `💰 ${((u.capacityLevel || 1) * 120)} pts`;
-    document.getElementById('passiveDesc').textContent = `${(u.passiveLevel || 0)} pts/10s → ${(u.passiveLevel || 0) + 1} pts/10s`;
-    document.getElementById('passivePrice').textContent = `💰 ${((u.passiveLevel || 0) + 1) * 200} pts`;
+    document.getElementById('levelDesc').textContent = 'Level ' + (u.miningLevel || 1) + ' → ' + ((u.miningLevel || 1) + 1);
+    document.getElementById('levelPrice').textContent = '' + ((u.miningLevel || 1) * 100) + ' pts';
+    document.getElementById('speedDesc').textContent = '+' + ((u.speedLevel || 1) * 0.5) + 'x → +' + (((u.speedLevel || 1) + 1) * 0.5) + 'x';
+    document.getElementById('speedPrice').textContent = '' + ((u.speedLevel || 1) * 150) + ' pts';
+    document.getElementById('capacityDesc').textContent = '+' + ((u.capacityLevel || 1) * 2) + ' pts/tap → +' + (((u.capacityLevel || 1) + 1) * 2) + ' pts/tap';
+    document.getElementById('capacityPrice').textContent = '' + ((u.capacityLevel || 1) * 120) + ' pts';
+    document.getElementById('passiveDesc').textContent = (u.passiveLevel || 0) + ' pts/10s → ' + ((u.passiveLevel || 0) + 1) + ' pts/10s';
+    document.getElementById('passivePrice').textContent = '' + (((u.passiveLevel || 0) + 1) * 200) + ' pts';
     upgradeStatus.textContent = 'Select an upgrade to purchase';
     upgradePopup.classList.remove('hidden');
   }
@@ -1399,69 +1456,62 @@
     const u = state.userData;
     if (!u) return;
     let cost = 0;
-    let upgradeName = '';
     
     switch(type) {
       case 'level':
         cost = (u.miningLevel || 1) * 100;
-        upgradeName = 'Mining Level';
         if (u.points >= cost) {
           u.points -= cost;
           u.miningLevel = (u.miningLevel || 1) + 1;
-          showToast(`⬆️ Mining Level upgraded to ${u.miningLevel}!`);
-          upgradeStatus.textContent = `✅ Upgraded to Level ${u.miningLevel}!`;
+          showToast('Mining Level upgraded to ' + u.miningLevel + '!');
+          upgradeStatus.textContent = 'Upgraded to Level ' + u.miningLevel + '!';
         } else {
-          upgradeStatus.textContent = '❌ Not enough points!';
+          upgradeStatus.textContent = 'Not enough points!';
           return;
         }
         break;
       case 'speed':
         cost = (u.speedLevel || 1) * 150;
-        upgradeName = 'Speed Boost';
         if (u.points >= cost) {
           u.points -= cost;
           u.speedLevel = (u.speedLevel || 1) + 1;
-          // Speed multiplier is now base speed + upgrade
           u.speedMultiplier = 1 + (u.speedLevel - 1) * 0.5;
-          showToast(`⚡ Speed Boost upgraded to ${u.speedMultiplier}x!`);
-          upgradeStatus.textContent = `✅ Speed Boost at ${u.speedMultiplier}x!`;
+          showToast('Speed Boost upgraded to ' + u.speedMultiplier + 'x!');
+          upgradeStatus.textContent = 'Speed Boost at ' + u.speedMultiplier + 'x!';
         } else {
-          upgradeStatus.textContent = '❌ Not enough points!';
+          upgradeStatus.textContent = 'Not enough points!';
           return;
         }
         break;
       case 'capacity':
         cost = (u.capacityLevel || 1) * 120;
-        upgradeName = 'Mining Capacity';
         if (u.points >= cost) {
           u.points -= cost;
           u.capacityLevel = (u.capacityLevel || 1) + 1;
-          showToast(`📦 Capacity upgraded! +${u.capacityLevel * 2} pts/tap!`);
-          upgradeStatus.textContent = `✅ Capacity Level ${u.capacityLevel}!`;
+          showToast('Capacity upgraded! +' + (u.capacityLevel * 2) + ' pts/tap!');
+          upgradeStatus.textContent = 'Capacity Level ' + u.capacityLevel + '!';
         } else {
-          upgradeStatus.textContent = '❌ Not enough points!';
+          upgradeStatus.textContent = 'Not enough points!';
           return;
         }
         break;
       case 'passive':
         cost = ((u.passiveLevel || 0) + 1) * 200;
-        upgradeName = 'Passive Income';
         if (u.points >= cost) {
           u.points -= cost;
           u.passiveLevel = (u.passiveLevel || 0) + 1;
-          showToast(`🔄 Passive Income now +${u.passiveLevel} pts/10s!`);
-          upgradeStatus.textContent = `✅ Passive Level ${u.passiveLevel}!`;
+          showToast('Passive Income now +' + u.passiveLevel + ' pts/10s!');
+          upgradeStatus.textContent = 'Passive Level ' + u.passiveLevel + '!';
         } else {
-          upgradeStatus.textContent = '❌ Not enough points!';
+          upgradeStatus.textContent = 'Not enough points!';
           return;
         }
         break;
     }
     updateUI();
-    openUpgradePopup(); // Refresh
+    openUpgradePopup();
   }
 
-  // Upgrade click handlers
   document.querySelectorAll('.upgrade-card').forEach(card => {
     card.addEventListener('click', function() {
       const type = this.dataset.upgrade;
@@ -1481,11 +1531,9 @@
     if (!u) return;
     u.boostActive = true;
     u.boostTimeLeft = 60;
-    // Speed multiplier = base speed + speed level bonus
     u.speedMultiplier = 1 + ((u.speedLevel || 1) - 1) * 0.5;
-    // Double speed on boost
     u.speedMultiplier *= 2;
-    showToast('⚡ Speed Boost Activated! (60s)');
+    showToast('Speed Boost Activated! (60s)');
     updateUI();
     if (boostInterval) clearInterval(boostInterval);
     boostInterval = setInterval(() => {
@@ -1494,7 +1542,7 @@
         u.boostActive = false;
         u.speedMultiplier = 1 + ((u.speedLevel || 1) - 1) * 0.5;
         clearInterval(boostInterval);
-        showToast('⚡ Boost expired.');
+        showToast('Boost expired.');
         updateUI();
       }
       updateUI();
@@ -1505,13 +1553,13 @@
     const u = state.userData;
     if (!u) return;
     if (u.boostActive && u.boostTimeLeft > 0) {
-      showToast('⏳ Boost already active');
+      showToast('Boost already active');
       return;
     }
     showRewardedPopupAd(
       () => { activateBoost(); },
       () => { 
-        showToast('⚠️ Watch ad to activate boost');
+        showToast('Watch ad to activate boost');
       }
     );
   });
@@ -1524,9 +1572,9 @@
     const u = state.userData;
     if (!u) return;
     u.autoMiningActive = true;
-    u.autoMiningTimeLeft = 3600; // 1 hour
+    u.autoMiningTimeLeft = 3600;
     u.miningActive = true;
-    showToast('🤖 Auto Mining started! (1 hour)');
+    showToast('Auto Mining started! (1 hour)');
     updateUI();
     if (autoMiningInterval) clearInterval(autoMiningInterval);
     autoMiningInterval = setInterval(() => {
@@ -1537,7 +1585,7 @@
         u.autoMiningActive = false;
         u.autoMiningTimeLeft = 0;
         clearInterval(autoMiningInterval);
-        showToast('⏹️ Auto Mining finished. Watch ad to restart.');
+        showToast('Auto Mining finished. Watch ad to restart.');
         updateUI();
       }
       updateUI();
@@ -1548,13 +1596,13 @@
     const u = state.userData;
     if (!u) return;
     if (u.autoMiningActive) {
-      showToast('⏳ Already running.');
+      showToast('Already running.');
       return;
     }
     showRewardedInterstitialAd(
       () => { startAutoMining(); },
       () => {
-        showToast('⚠️ Watch ad to start auto mining');
+        showToast('Watch ad to start auto mining');
       }
     );
   });
@@ -1568,18 +1616,18 @@
     if (!u) return;
     const today = new Date().toDateString();
     if (u.lastLoginDate === today) {
-      showToast('✅ Daily reward already claimed!');
+      showToast('Daily reward already claimed!');
       return;
     }
     showRewardedPopupAd(
       () => {
         checkDailyReward();
         addPoints(50);
-        showToast('🎁 Daily bonus + extra 50 points!');
+        showToast('Daily bonus + extra 50 points!');
       },
       () => {
         checkDailyReward();
-        showToast('🎁 Daily bonus claimed (normal)');
+        showToast('Daily bonus claimed (normal)');
       }
     );
   });
@@ -1626,10 +1674,10 @@
       adminUnlocked = true;
       adminPinSection.classList.add('hidden');
       adminDashboard.classList.remove('hidden');
-      showToast('🔓 Admin unlocked');
+      showToast('Admin unlocked');
       loadAdminData();
     } else {
-      adminPinError.textContent = '❌ Invalid PIN. Try again.';
+      adminPinError.textContent = 'Invalid PIN. Try again.';
       adminPinInput.value = '';
       adminPinInput.focus();
     }
@@ -1675,7 +1723,9 @@
           dailyStreak: user.dailyStreak || 0,
           autoMiningActive: user.autoMiningActive || false,
           autoMiningTimeLeft: user.autoMiningTimeLeft || 0,
-          miningLevel: user.miningLevel || 1
+          miningLevel: user.miningLevel || 1,
+          refCode: user.refCode || '',
+          referrals: user.referrals || 0
         });
         totalCoins += total;
         totalPoints += (user.points || 0);
@@ -1694,12 +1744,12 @@
       users.forEach(user => {
         const total = user.coins;
         const isBanned = user.banned || false;
-        const miningStatus = user.autoMiningActive ? '⛏️' : '⏸️';
+        const miningStatus = user.autoMiningActive ? 'Active' : 'Idle';
         html += `
           <div class="admin-user-item">
             <div class="info">
-              <div class="email">${user.username || 'User'} ${isBanned ? '🚫' : ''} ${miningStatus}</div>
-              <div class="detail">${user.email || 'No email'} • ${total.toFixed(2)} coins • Lv.${user.miningLevel || 1}</div>
+              <div class="email">${user.username || 'User'} ${isBanned ? 'Banned' : ''} ${miningStatus}</div>
+              <div class="detail">${user.email || 'No email'} • ${total.toFixed(2)} coins • Lv.${user.miningLevel || 1} • Ref:${user.refCode || 'none'}</div>
             </div>
             <button class="ban-btn-sm ${isBanned ? 'banned' : ''}" data-uid="${user.uid}" data-banned="${isBanned}">
               ${isBanned ? 'Unban' : 'Ban'}
@@ -1734,7 +1784,7 @@
     this.textContent = 'Sending...';
     const notifData = { message: msg, timestamp: Date.now(), sender: 'Admin' };
     db.ref('notifications').push(notifData).then(() => {
-      showToast('✅ Notification sent to all users!');
+      showToast('Notification sent to all users!');
       adminNotifInput.value = '';
       this.disabled = false;
       this.innerHTML = '<i class="fas fa-paper-plane"></i> Send to All Users';
@@ -1758,7 +1808,7 @@
     if (!u) return;
     const today = new Date().toDateString();
     if (u.luckyLastUsed === today) {
-      showToast('⏳ Lucky Box already used today!');
+      showToast('Lucky Box already used today!');
       return;
     }
     const rewards = [100, 500, 0, 10, 100, 500, 0, 10, 100];
@@ -1771,14 +1821,14 @@
     rewards.forEach((reward, index) => {
       const box = document.createElement('div');
       box.className = 'lucky-box';
-      box.innerHTML = `<i class="fas fa-gift"></i><div>Box ${index+1}</div>`;
+      box.innerHTML = '<i class="fas fa-gift"></i><div>Box ' + (index+1) + '</div>';
       box.dataset.reward = reward;
       box.addEventListener('click', function() {
         const val = parseInt(this.dataset.reward);
         if (u.luckyLastUsed === today) { showToast('Already used today!'); return; }
         u.luckyLastUsed = today;
-        if (val > 0) { addPoints(val); luckyResult.textContent = `🎉 You won ${val} points!`; showToast(`🎁 Lucky Box: +${val} pts`); }
-        else { luckyResult.textContent = `😅 Better luck next time! 0 points.`; showToast(`😅 Lucky Box: 0 points`); }
+        if (val > 0) { addPoints(val); luckyResult.textContent = 'You won ' + val + ' points!'; showToast('Lucky Box: +' + val + ' pts'); }
+        else { luckyResult.textContent = 'Better luck next time! 0 points.'; showToast('Lucky Box: 0 points'); }
         updateUI();
         document.querySelectorAll('.lucky-box').forEach(b => b.style.opacity = '0.5');
         this.style.borderColor = '#ffd93d';
@@ -1809,9 +1859,9 @@
     spinSegments.forEach((seg, i) => {
       const start = i * segmentAngle;
       const end = (i + 1) * segmentAngle;
-      conic += `${seg.color} ${start}deg ${end}deg, `;
+      conic += seg.color + ' ' + start + 'deg ' + end + 'deg, ';
     });
-    wheel.style.background = `conic-gradient(${conic.slice(0, -2)})`;
+    wheel.style.background = 'conic-gradient(' + conic.slice(0, -2) + ')';
   }
   drawWheel();
 
@@ -1820,7 +1870,7 @@
     const u = state.userData;
     if (!u) return;
     const today = new Date().toDateString();
-    if (u.spinLastUsed === today) { showToast('⏳ Spin already used today!'); return; }
+    if (u.spinLastUsed === today) { showToast('Spin already used today!'); return; }
     if (isSpinning) return;
     isSpinning = true;
     this.disabled = true;
@@ -1831,12 +1881,12 @@
     const extraSpins = 5 + Math.floor(Math.random() * 3);
     const targetAngle = 360 * extraSpins + (360 - (randomIndex * segmentAngle + segmentAngle/2));
     wheel.style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
-    wheel.style.transform = `rotate(${targetAngle}deg)`;
+    wheel.style.transform = 'rotate(' + targetAngle + 'deg)';
 
     setTimeout(() => {
       u.spinLastUsed = today;
-      if (winValue > 0) { addPoints(winValue); spinResult.textContent = `🎉 You won ${winValue} points!`; showToast(`🎰 Spin: +${winValue} pts`); }
-      else { spinResult.textContent = `😅 0 points! Try again tomorrow.`; showToast(`🎰 Spin: 0 points`); }
+      if (winValue > 0) { addPoints(winValue); spinResult.textContent = 'You won ' + winValue + ' points!'; showToast('Spin: +' + winValue + ' pts'); }
+      else { spinResult.textContent = '0 points! Try again tomorrow.'; showToast('Spin: 0 points'); }
       updateUI();
       isSpinning = false;
       this.disabled = false;
@@ -1848,7 +1898,7 @@
     const u = state.userData;
     if (!u) return;
     const today = new Date().toDateString();
-    if (u.spinLastUsed === today) { showToast('⏳ Spin already used today!'); return; }
+    if (u.spinLastUsed === today) { showToast('Spin already used today!'); return; }
     spinPopup.classList.remove('hidden');
     spinResult.textContent = 'Press SPIN NOW!';
     wheel.style.transition = 'none';
@@ -1877,13 +1927,13 @@
       let html = '';
       top10.forEach((user, index) => {
         const rank = index + 1;
-        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+        const medal = rank === 1 ? '1' : rank === 2 ? '2' : rank === 3 ? '3' : '#' + rank;
         const coins = (user.coins || 0).toFixed(2);
-        html += `<div class="leaderboard-item">
-          <span class="rank">${medal}</span>
-          <span class="name">${user.username || 'User'} ${user.miningLevel ? '⭐Lv'+user.miningLevel : ''}</span>
-          <span class="coins">${coins} coins</span>
-        </div>`;
+        html += '<div class="leaderboard-item">' +
+          '<span class="rank">' + medal + '</span>' +
+          '<span class="name">' + (user.username || 'User') + (user.miningLevel ? ' Lv'+user.miningLevel : '') + '</span>' +
+          '<span class="coins">' + coins + ' coins</span>' +
+        '</div>';
       });
       leaderboardList.innerHTML = html;
     }).catch(err => {
@@ -1905,18 +1955,19 @@
   referralBtn.addEventListener('click', () => {
     const u = state.userData;
     if (!u) return;
-    const link = `https://waterflowcoin.page.link/ref/${u.refCode || 'FLOW42'}`;
+    const link = 'https://t.me/waterflowcoinbot?start=ref_' + (u.refCode || 'FLOW42');
     referralLinkInput.value = link;
+    if (refCodeDisplay) refCodeDisplay.textContent = u.refCode || '---';
     referralPopup.classList.remove('hidden');
   });
 
   copyReferralBtn.addEventListener('click', function() {
     referralLinkInput.select();
     navigator.clipboard.writeText(referralLinkInput.value).then(() => {
-      showToast('📋 Referral link copied!');
+      showToast('Referral link copied!');
     }).catch(() => {
       document.execCommand('copy');
-      showToast('📋 Referral link copied!');
+      showToast('Referral link copied!');
     });
   });
 
@@ -1939,7 +1990,7 @@
     const req = { username: withdrawUsername.value || u.username, whatsapp: withdrawWhatsapp.value || u.whatsapp, coins: coins, status: 'Pending', date: new Date().toISOString() };
     if (!u.withdrawRequests) u.withdrawRequests = [];
     u.withdrawRequests.push(req);
-    showToast('✅ Withdraw request submitted. Admin will contact you on WhatsApp.');
+    showToast('Withdraw request submitted. Admin will contact you on WhatsApp.');
     withdrawPage.classList.add('hidden');
     updateUI();
     saveUserData(state.currentUser.uid, u);
@@ -1953,7 +2004,7 @@
     const u = state.userData;
     if (!u) return;
     if (u.autoMiningActive && u.autoMiningTimeLeft > 0) {
-      showToast('⏳ Resuming Auto Mining...');
+      showToast('Resuming Auto Mining...');
       if (autoMiningInterval) clearInterval(autoMiningInterval);
       autoMiningInterval = setInterval(() => {
         const tapAmt = getTapAmount();
@@ -1963,7 +2014,7 @@
           u.autoMiningActive = false;
           u.autoMiningTimeLeft = 0;
           clearInterval(autoMiningInterval);
-          showToast('⏹️ Auto Mining finished. Watch ad to restart.');
+          showToast('Auto Mining finished. Watch ad to restart.');
           updateUI();
         }
         updateUI();
@@ -1976,7 +2027,7 @@
   // ============================================
   
   telegramChannelBtn.addEventListener('click', function(e) {
-    showToast('📢 Opening Telegram Channel...');
+    showToast('Opening Telegram Channel...');
   });
 
   // ============================================
@@ -1993,10 +2044,10 @@
   });
 
   document.querySelectorAll('.social-icon').forEach(el => {
-    el.addEventListener('click', function() { showToast(`📱 ${this.dataset.social} - Coming Soon!`); });
+    el.addEventListener('click', function() { showToast(this.dataset.social + ' - Coming Soon!'); });
   });
 
-  settingsBtn.addEventListener('click', function() { showToast('⚙️ Settings: Dark, Sound, Vibration'); });
+  settingsBtn.addEventListener('click', function() { showToast('Settings: Dark, Sound, Vibration'); });
 
   // ============================================
   // AUTO-LOGIN
